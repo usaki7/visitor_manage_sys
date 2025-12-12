@@ -1,0 +1,368 @@
+/* 基础样式 */
+.project-detail-container {
+  min-height: 100vh;
+  background-color: #f5f7fa;
+  padding-top: 100rpx;
+  padding-bottom: 60rpx;
+}
+
+/* 导航栏 */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100rpx;
+  background: linear-gradient(to right, #007AFF, #00C6FF);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30rpx;
+  z-index: 10;
+  box-shadow: 0 2rpx 10rpx rgba(0, 122, 255, 0.2);
+}
+
+.nav-left, .nav-right {
+  width: 60rpx;
+  height: 100rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #fff;
+  flex: 1;
+  text-align: center;
+}
+
+/* 状态标签 */
+.status-badge {
+  position: fixed;
+  top: 120rpx;
+  right: 30rpx;
+  z-index: 5;
+  padding: 8rpx 18rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  font-weight: 500;
+  box-shadow: 0 4rpx 10rpx rgba(0, 0, 0, 0.1);
+  /* 确保 display 属性，例如 inline-block 或 block */
+  display: inline-block;
+}
+
+/* 修正后的状态颜色定义，与后端状态字符串匹配 */
+.status-badge.not_started {
+  background-color: #909399; /* 灰色，与项目列表页保持一致 */
+}
+
+.status-badge.doing { /* 对应后端 'doing' */
+  background-color: #007AFF; /* 蓝色，与项目列表页保持一致 */
+}
+
+.status-badge.pending { /* 对应后端 'pending' */
+  background-color: #faad14; /* 橙色，与项目列表页保持一致 */
+}
+
+.status-badge.terminated { /* 对应后端 'terminated' */
+  background-color: #ff4d4f; /* 红色，与项目列表页保持一致 */
+}
+
+.status-badge.completed { 
+  background-color: #07c160; 
+}
+
+
+/* 信息卡片 */
+.info-card {
+  background-color: #fff;
+  border-radius: 24rpx;
+  margin: 30rpx;
+  box-shadow: 0 6rpx 20rpx rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  margin-top: 90rpx;
+}
+
+.card-header {
+  padding: 36rpx 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.project-name {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.project-code {
+  font-size: 26rpx;
+  color: #666;
+}
+
+/* 信息网格 */
+.info-grid {
+  display: flex;
+  padding: 20rpx 0;
+}
+
+.info-column {
+  flex: 1;
+}
+
+.info-item {
+  display: flex;
+  padding: 20rpx 30rpx;
+  align-items: flex-start;
+}
+
+.item-label {
+  width: 140rpx;
+  font-size: 26rpx;
+  color: #666;
+  line-height: 40rpx;
+}
+
+.item-value {
+  flex: 1;
+  font-size: 26rpx;
+  color: #333;
+  line-height: 40rpx;
+  word-break: break-all;
+}
+
+/* 进度条 */
+.progress-bar {
+  height: 10rpx;
+  width: 100%;
+  background-color: #f0f0f0;
+  border-radius: 5rpx;
+  overflow: hidden;
+  margin-top: 5rpx;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(to right, #007AFF, #00C6FF);
+  border-radius: 5rpx;
+  transition: width 0.5s ease;
+}
+
+.progress-text {
+  font-size: 24rpx;
+  color: #007AFF;
+  margin-top: 8rpx;
+  text-align: right;
+}
+
+/* 功能区域 */
+.function-section {
+  margin: 30rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 20rpx;
+  padding-left: 10rpx;
+}
+
+/* 功能按钮网格 */
+.button-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20rpx;
+  margin-bottom: 40rpx;
+}
+
+.function-btn {
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 25rpx 10rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+  transition: all 0.2s;
+}
+
+.function-btn:active {
+  transform: scale(0.96);
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.08);
+}
+
+.function-btn.warning {
+  background-color: #fff8f0;
+}
+
+/* 自定义图片图标的通用样式 */
+.custom-icon {
+  width: 60rpx; /* 与 WXML 中 icon 的 size 属性保持一致 */
+  height: 60rpx; /* 与 WXML 中 icon 的 size 属性保持一致 */
+  display: block; /* 确保图片是块级元素 */
+}
+
+/* 删除按钮中的小图标样式 */
+.custom-icon-small {
+  width: 28rpx; /* 与 WXML 中 icon 的 size 属性保持一致 */
+  height: 28rpx; /* 与 WXML 中 icon 的 size 属性保持一致 */
+  display: block;
+  margin-right: 10rpx; /* 为图标和文本之间添加间距 */
+}
+
+/* 弹窗中的警告图标样式 */
+.modal-warn-icon {
+  width: 60rpx; /* 与 WXML 中 icon 的 size 属性保持一致 */
+  height: 60rpx; /* 与 WXML 中 icon 的 size 属性保持一致 */
+  display: block;
+}
+
+/* 图标容器 */
+.btn-icon {
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  margin-bottom: 15rpx;
+  /* 移除 color 属性，因为图片不再受其影响 */
+  background-color: rgba(0, 122, 255, 0.1);
+}
+
+.btn-icon.danger {
+  /* 移除 color 属性 */
+  background-color: rgba(255, 77, 79, 0.1);
+}
+
+.function-btn.warning .btn-icon {
+  /* 移除 color 属性 */
+  background-color: rgba(250, 173, 20, 0.1);
+}
+
+.btn-text {
+  font-size: 24rpx;
+  color: #333;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.function-btn.warning .btn-text {
+  color: #d48806;
+}
+
+/* 删除按钮 */
+.delete-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f53235;
+  background-color: #f7cfcc;
+  border: 1rpx solid #ffe3e0;
+  border-radius: 16rpx;
+  height: 90rpx;
+  width: 100%;
+  transition: all 0.2s;
+}
+
+.delete-btn:active {
+  background-color: #ffe8e6;
+}
+
+/* 弹窗样式 */
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  opacity: 0;
+  animation: fadeIn 0.2s forwards;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+.modal-container {
+  background-color: #fff;
+  border-radius: 24rpx;
+  width: 540rpx;
+  padding: 40rpx 30rpx;
+  box-shadow: 0 10rpx 30rpx rgba(0, 0, 0, 0.15);
+  transform: scale(0.95);
+  animation: scaleIn 0.2s forwards;
+}
+
+@keyframes scaleIn {
+  to { transform: scale(1); }
+}
+
+.modal-icon {
+  text-align: center;
+  margin-bottom: 30rpx;
+}
+
+.modal-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #333;
+  text-align: center;
+  margin-bottom: 20rpx;
+}
+
+.modal-content {
+  font-size: 28rpx;
+  color: #666;
+  text-align: center;
+  line-height: 1.6;
+  margin-bottom: 40rpx;
+  padding: 0 20rpx;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 20rpx;
+  padding: 0 20rpx;
+}
+
+.modal-btn {
+  flex: 1;
+  height: 90rpx;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+  line-height: 90rpx;
+}
+
+.modal-btn.cancel {
+  background-color: #f5f5f5;
+  color: #666;
+}
+
+.modal-btn.confirm {
+  background-color: #007AFF;
+  color: #fff;
+}
+
+.modal-btn.confirm.warning {
+  background-color: #ff4d4f;
+}
+
+/* 工具类 */
+.stopPropagation {
+  pointer-events: none;
+}
+
+.modal-container {
+  pointer-events: auto;
+}

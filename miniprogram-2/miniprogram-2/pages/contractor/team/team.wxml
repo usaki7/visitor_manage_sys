@@ -1,0 +1,88 @@
+<view class="page-container">
+  <!-- 顶部导航栏 -->
+  <view class="nav-bar">
+    <view class="nav-left">
+      <!-- 如果需要返回按钮，可以在这里添加 -->
+    </view>
+    <view class="nav-title">团队管理</view>
+    <view class="nav-right" bindtap="showFilter">
+      <image src="/images/filter.png" class="filter-icon" mode="aspectFit"></image>
+    </view>
+  </view>
+
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-input">
+      <image src="/images/search.png" class="search-icon" mode="aspectFit"></image>
+      <input 
+        type="text" 
+        placeholder="搜索项目或团队成员" 
+        value="{{searchKey}}"
+        bindinput="onSearchInput"
+      />
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading-overlay">
+    <view class="loading-container">
+      <view class="spinner"></view>
+      <text class="loading-text">加载项目中...</text>
+    </view>
+  </view>
+
+  <!-- 空状态/错误状态 -->
+  <view wx:if="{{!loading && (projectList.length === 0)}}" class="empty-state">
+    <image src="/images/no-result.png" class="empty-icon" mode="aspectFit"></image>
+    <text class="empty-text">{{errorMsg || '暂无参与的项目'}}</text>
+    <button 
+      class="retry-btn" 
+      bindtap="loadProjects" 
+      wx:if="{{errorMsg}}"
+    >
+      重新加载
+    </button>
+  </view>
+
+  <!-- 项目列表 -->
+  <view wx:if="{{!loading && projectList.length > 0}}" class="project-list">
+    <view class="list-header">
+      <text class="list-title">参与的项目 ({{projectList.length}})</text>
+      <text class="sort-text" bindtap="toggleSort">
+        {{sortType === 'latest' ? '最新创建' : '项目名称'}}
+        <image src="/images/arrow_right.png" class="sort-arrow" mode="aspectFit" style="{{sortType === 'latest' ? 'transform: rotate(180deg)' : ''}}"></image>
+      </text>
+    </view>
+
+    <!-- 项目列表项 -->
+    <view class="project-items">
+      <block wx:for="{{filteredProjects}}" wx:key="id">
+        <view class="project-item" bindtap="enterProjectTeam" data-project="{{item}}">
+          <view class="project-info">
+            <text class="project-name">{{item.name}}</text>
+            <text class="project-code">项目编号: {{item.code}}</text>
+            <view class="project-meta">
+              <view class="meta-item">
+                <image src="/images/ctb/team.png" class="meta-icon" mode="aspectFit"></image>
+                <text class="meta-text">{{item.teamSize || 0}} 名成员</text>
+              </view>
+              <view class="meta-item">
+                <image src="/images/calendar.png" class="meta-icon" mode="aspectFit"></image>
+                <text class="meta-text">{{item.startDate}}</text>
+              </view>
+              <view class="meta-item project-status {{item.status === '进行中' ? 'status-active' : 'status-completed'}}">
+                {{item.status}}
+              </view>
+            </view>
+          </view>
+          <view class="project-arrow">
+            <image src="/images/arrow_right.png" class="arrow-icon" mode="aspectFit"></image>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  
+</view>
+<contractor-tab-bar selected="{{1}}" />

@@ -1,0 +1,250 @@
+<view class="page-container">
+  <!-- 顶部导航栏 -->
+  <view class="nav-bar">
+    <view class="nav-left" bindtap="navBack">
+      <image src="/images/back_arrow.png" class="back-icon" mode="aspectFit"></image>
+    </view>
+    <view class="nav-title">{{currentTab === 0 ? '今日签到' : '签到记录'}}</view>
+    <view class="nav-right"></view>
+  </view>
+
+  <!-- 标签切换 -->
+  <view class="tab-bar">
+    <view 
+      class="tab-item {{currentTab === 0 ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-tab="0"
+    >
+      <text class="tab-text">今日签到</text>
+      <view class="tab-indicator {{currentTab === 0 ? 'show' : ''}}"></view>
+    </view>
+    <view 
+      class="tab-item {{currentTab === 1 ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-tab="1"
+    >
+      <text class="tab-text">签到记录</text>
+      <view class="tab-indicator {{currentTab === 1 ? 'show' : ''}}"></view>
+    </view>
+  </view>
+
+  <!-- 今日签到页面 -->
+  <view class="tab-content" wx:if="{{currentTab === 0}}">
+    <view class="checkin-container">
+      <!-- 签到状态卡片（修正多行表达式为单行） -->
+      <view class="status-card {{checkinStatus === 'success' ? 'success' : checkinStatus === 'late' ? 'late' : checkinStatus === 'invalid' ? 'invalid' : ''}}">
+        <view class="status-icon">
+          <image 
+            src="/images/icons/{{checkinStatus === 'success' ? 'checkin-success' : checkinStatus === 'late' ? 'checkin-late' : checkinStatus === 'invalid' ? 'checkin-invalid' : 'checkin-default'}}.png" 
+            mode="aspectFit"
+          ></image>
+        </view>
+        <view class="status-text">
+          <view class="main-status">
+            {{checkinStatus === 'success' ? '签到成功' : checkinStatus === 'late' ? '已签到（迟到）' : checkinStatus === 'invalid' ? '签到无效' : '今日未签到'}}
+          </view>
+          <view class="sub-status">
+            <text wx:if="{{checkinStatus === 'success'}}">签到时间：{{checkinTime}}</text>
+            <text wx:if="{{checkinStatus === 'late'}}">签到时间：{{checkinTime}}（迟到{{lateMinutes}}分钟）</text>
+            <text wx:if="{{checkinStatus === 'invalid'}}">
+              {{remarks || '超出签到范围，请在项目附近签到'}}
+            </text>
+            <text wx:if="{{!checkinStatus}}">点击下方按钮进行今日签到</text>
+          </view>
+          <!-- 签到地址（已签到时） -->
+          <view class="address-info" wx:if="{{checkinStatus && address}}">
+            签到地址：{{address}}
+          </view>
+        </view>
+      </view>
+
+      <!-- 巨大的签到按钮 -->
+      <view class="big-checkin-btn-container" wx:if="{{!checkinStatus || checkinStatus === 'invalid'}}">
+        <view 
+          class="big-checkin-btn"
+          bindtap="showProjectSelector"
+          wx:if="{{!showProjectSelectorFlag}}"
+        >
+          <image src="/images/icons/checkin-big-icon.png" class="big-checkin-icon" mode="aspectFit"></image>
+          <text class="big-checkin-text">
+            {{checkinStatus === 'invalid' ? '重新签到' : '点击签到'}}
+          </text>
+        </view>
+      </view>
+
+      <!-- 项目选择区域 -->
+      <view class="project-selector" wx:if="({{!checkinStatus}} || checkinStatus === 'invalid') && showProjectSelectorFlag">
+        <view class="selector-title">选择签到项目</view>
+        <picker 
+          class="project-picker" 
+          value="{{selectedProjectIndex}}"
+          range="{{projects}}" 
+          range-key="name"
+          bindchange="onProjectChange"
+        >
+          <view class="picker-display">
+            {{selectedProjectIndex !== null ? projects[selectedProjectIndex].name : '请选择项目'}}
+            <image src="/images/contractor/down.png" class="picker-arrow" mode="aspectFit"></image>
+          </view>
+        </picker>
+        
+        <!-- 选中项目的地址 -->
+        <view class="project-location" wx:if="{{selectedProjectIndex !== null}}">
+          项目地址：{{projects[selectedProjectIndex].location}}
+        </view>
+
+        <!-- 确认签到按钮 -->
+        <button 
+          class="confirm-checkin-btn"
+          bindtap="doCheckin"
+          disabled="{{selectedProjectIndex === null || checkingIn || !userLat}}"
+          loading="{{checkingIn}}"
+        >
+          {{checkingIn ? '签到中...' : '确认签到'}}
+        </button>
+        <view class="location-hint" wx:if="{{!userLat && selectedProjectIndex !== null}}">
+          正在获取您的位置...
+        </view>
+
+        <!-- 取消按钮 -->
+        <button 
+          class="cancel-btn"
+          bindtap="hideProjectSelector"
+        >
+          取消
+        </button>
+      </view>
+
+      <!-- 签到信息提示 -->
+      <view class="checkin-info" wx:if="{{!checkinStatus || checkinStatus === 'invalid'}}">
+        <view class="info-item">
+          <image src="/images/icons/time.png" class="info-icon" mode="aspectFit"></image>
+          <text class="info-text">当前时间：{{currentTime}}</text>
+        </view>
+        <view class="info-item">
+          <image src="/images/location.png" class="info-icon" mode="aspectFit"></image>
+          <text class="info-text">
+            {{userLat ? '当前位置已获取' : '请允许获取位置信息'}}
+          </text>
+        </view>
+        <view class="info-item late-warning">
+          <image src="/images/icons/modal_warn.png" class="info-icon" mode="aspectFit"></image>
+          <text class="info-text">提示：上午9:00后签到将记为迟到</text>
+        </view>
+        <view class="info-item range-hint">
+          <image src="/images/icons/range.png" class="info-icon" mode="aspectFit"></image>
+          <text class="info-text">签到有效范围：500米内（以项目地址为准）</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 签到记录页面 -->
+  <view class="tab-content" wx:if="{{currentTab === 1}}">
+    <view class="records-container">
+      <!-- 筛选栏 -->
+      <view class="filter-bar">
+        <picker 
+          class="filter-picker" 
+          value="{{projectFilterIndex}}"
+          range="{{projectFilterOptions}}" 
+          range-key="name"
+          bindchange="onProjectFilterChange"
+        >
+          <view class="picker-display">
+            {{projectFilterOptions[projectFilterIndex].name}}
+            <image src="/images/contractor/down.png" class="picker-arrow" mode="aspectFit"></image>
+          </view>
+        </picker>
+        <picker 
+          class="filter-picker" 
+          value="{{monthFilterIndex}}"
+          range="{{monthFilterOptions}}"
+          bindchange="onMonthFilterChange"
+        >
+          <view class="picker-display">
+            {{monthFilterOptions[monthFilterIndex]}}
+            <image src="/images/contractor/down.png" class="picker-arrow" mode="aspectFit"></image>
+          </view>
+        </picker>
+      </view>
+
+      <!-- 记录列表（修正状态表达式为单行） -->
+      <view class="records-list">
+        <view class="record-item" wx:for="{{filteredRecords}}" wx:key="id">
+          <view class="record-date">
+            <view class="month-day">{{item.month}}月{{item.day}}日</view>
+            <view class="weekday">{{item.weekday}}</view>
+          </view>
+          <view class="record-details">
+            <view class="project-name">{{item.projectName}}</view>
+            <view class="checkin-time">签到时间：{{item.checkinTime}}</view>
+            <view class="checkin-address" wx:if="{{item.address}}">
+              地址：{{item.address}}
+            </view>
+          </view>
+          <view class="record-status {{item.status === 'late' ? 'late' : item.status === 'invalid' ? 'invalid' : ''}}">
+            <text>
+              {{item.status === 'late' ? '迟到' : item.status === 'invalid' ? '无效' : '正常'}}
+            </text>
+            <text class="late-minutes" wx:if="{{item.status === 'late'}}">
+              ({{item.lateMinutes}}分钟)
+            </text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 空状态 -->
+      <view class="empty-state" wx:if="{{filteredRecords.length === 0 && !loadingRecords}}">
+        <image src="/images/empty_record.png" class="empty-icon" mode="aspectFit"></image>
+        <text class="empty-text">暂无签到记录</text>
+      </view>
+
+      <!-- 加载状态 -->
+      <view class="loading-state" wx:if="{{loadingRecords}}">
+        <view class="spinner"></view>
+        <text class="loading-text">加载记录中...</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 签到成功弹窗 -->
+  <view wx:if="{{showSuccessModal}}" class="modal-overlay" bindtap="hideSuccessModal">
+    <view class="modal-container" bindtap="stopPropagation">
+      <view class="success-icon">
+        <image src="/images/icons/{{successModalType === 'late' ? 'checkin_late' : 'checkin_success'}}.png" mode="aspectFit"></image>
+      </view>
+      <view class="success-title">{{successModalType === 'late' ? '签到成功（迟到）' : '签到成功'}}</view>
+      <view class="success-message">
+        <text wx:if="{{successModalType === 'late'}}">您已迟到{{lateMinutes}}分钟，请尽快前往工作岗位</text>
+        <text wx:if="{{successModalType !== 'late'}}">感谢您按时签到，祝您工作顺利</text>
+      </view>
+      <view class="success-details">
+        <view class="detail-item">
+          <text class="detail-label">项目：</text>
+          <text class="detail-value">{{currentProjectName}}</text>
+        </view>
+        <view class="detail-item">
+          <text class="detail-label">时间：</text>
+          <text class="detail-value">{{checkinTime}}</text>
+        </view>
+        <!-- 弹窗显示签到地址 -->
+        <view class="detail-item" wx:if="{{address}}">
+          <text class="detail-label">地址：</text>
+          <text class="detail-value">{{address}}</text>
+        </view>
+        <!-- 显示距离信息 -->
+        <view class="detail-item" wx:if="{{distance !== null}}">
+          <text class="detail-label">距离：</text>
+          <text class="detail-value">{{distance}}米（{{distance <= 500 ? '在有效范围内' : '超出范围'}}）</text>
+        </view>
+      </view>
+      <button class="confirm-btn" bindtap="hideSuccessModal">确定</button>
+    </view>
+  </view>
+
+  <!-- 轻提示组件 -->
+  <view wx:if="{{showToast}}" class="toast-container">
+    <text class="toast-text">{{toastMessage}}</text>
+  </view>
+</view>

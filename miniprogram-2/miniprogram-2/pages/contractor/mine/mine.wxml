@@ -1,0 +1,125 @@
+<!-- mine.wxml -->
+<view class="page-container">
+  <!-- 顶部背景 -->
+  <view class="top-bg">
+    <view class="bg-gradient"></view>
+    
+    <!-- 编辑按钮 -->
+    <view class="edit-btn-container">
+      <button class="edit-btn" bindtap="navigateToEdit">
+        <icon type="edit" size="28"></icon>
+        <text>编辑</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- 用户信息卡片 -->
+  <view class="user-card">
+    <!-- 头像区域（关键修复：使用 userInfo.avatar 并设置空头像默认图） -->
+    <view class="avatar-section">
+      <view class="avatar-wrapper">
+        <image 
+          class="avatar" 
+          src="{{userInfo.avatar || '/images/default-avatar.png'}}"  
+          mode="aspectFill"
+        ></image>
+      </view>
+    </view>
+
+    <!-- 基本信息 -->
+    <view class="basic-info">
+      <view class="username">{{userInfo.username || '未设置用户名'}}</view>
+      <view class="user-role">
+        {{roleMap[userInfo.role] || '普通用户'}}
+        <text wx:if="{{userInfo.company && userInfo.company.company_name}}" class="company-tag">
+          {{userInfo.company.company_name}}
+        </text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 个人信息列表 -->
+  <view class="info-list">
+    <!-- 用户名 -->
+    <view class="info-item" bindtap="navigateToEdit">
+      <view class="item-icon">
+        <icon type="user" size="18"></icon>
+      </view>
+      <view class="item-label">用户名</view>
+      <view class="item-value">{{userInfo.username || '未设置'}}</view>
+      <view class="item-arrow">
+        <icon type="arrowright" size="16"></icon>
+      </view>
+    </view>
+
+    <!-- 手机号 -->
+    <view class="info-item" bindtap="navigateToEdit">
+      <view class="item-icon">
+        <icon type="phone" size="18"></icon>
+      </view>
+      <view class="item-label">手机号</view>
+      <view class="item-value">{{userInfo.phone || '未绑定'}}</view>
+      <view class="item-arrow">
+        <icon type="arrowright" size="16"></icon>
+      </view>
+    </view>
+
+    <!-- 邮箱 -->
+    <view class="info-item" bindtap="navigateToEdit">
+      <view class="item-icon">
+        <icon type="email" size="18"></icon>
+      </view>
+      <view class="item-label">邮箱</view>
+      <view class="item-value">{{userInfo.email || '未设置'}}</view>
+      <view class="item-arrow">
+        <icon type="arrowright" size="16"></icon>
+      </view>
+    </view>
+
+    <!-- 所属公司 -->
+    <view class="info-item">
+      <view class="item-icon">
+        <icon type="building" size="3"></icon>
+      </view>
+      <view class="item-label">所属公司</view>
+      <view class="item-value">
+        {{userInfo.company && userInfo.company.company_name ? userInfo.company.company_name : '未分配公司'}}
+      </view>
+    </view>
+
+    <!-- 密码 -->
+    <view class="info-item" bindtap="navigateToEdit">  <!-- 密码修改也走编辑页 -->
+      <view class="item-icon">
+        <icon type="lock" size="18"></icon>
+      </view>
+      <view class="item-label">密码</view>
+      <view class="item-value">******</view>
+      <view class="item-arrow">
+        <icon type="arrowright" size="16"></icon>
+      </view>
+    </view>
+  </view>
+
+  <!-- 退出登录按钮 -->
+  <view class="action-container">
+    <button class="logout-btn" bindtap="showLogoutConfirm">退出登录</button>
+  </view>
+
+ <!-- 修复弹窗显示条件 -->
+<view 
+  class="modal-mask" 
+  wx:if="{{showLogoutModal}}" 
+  bindtap="hideLogoutConfirm"
+>
+  <view class="modal-container" bindtap="stopPropagation">
+    <view class="modal-title">确认退出</view>
+    <view class="modal-content">确定要退出当前账号吗？</view>
+    <view class="modal-buttons">
+      <button bindtap="hideLogoutConfirm" class="cancel-btn">取消</button>
+      <button bindtap="logout" class="confirm-btn">确认退出</button>
+    </view>
+  </view>
+</view>
+</view>
+
+<contractor-tab-bar selected="{{3}}" />

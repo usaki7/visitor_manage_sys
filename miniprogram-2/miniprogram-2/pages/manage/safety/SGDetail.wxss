@@ -1,0 +1,295 @@
+/* 基础样式 */
+page {
+  background-color: #f5f7fa;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* 顶部导航栏 */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 44px;
+  padding: 0 16px;
+  background-color: #2c6ecb;
+  color: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-left, .navbar-right {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.navbar-title {
+  font-size: 17px;
+  font-weight: 600;
+  flex: 1;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 主要内容区 */
+.container {
+  min-height: calc(100vh - 44px);
+  box-sizing: border-box;
+}
+
+/* 加载状态 */
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+}
+
+.loading {
+  font-size: 14px;
+}
+
+/* 错误状态 */
+.error-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 20px;
+  text-align: center;
+}
+
+.error-text {
+  color: #e53935;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.reload-btn {
+  background-color: #2c6ecb;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+/* 部门信息和统计 */
+.department-header {
+  background-color: white;
+  padding: 16px;
+  margin-bottom: 12px;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.department-info {
+  margin-bottom: 16px;
+}
+
+.department-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.department-desc {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.5;
+}
+
+.stats-container {
+  display: flex;
+  justify-content: space-around;
+  padding-top: 12px;
+  border-top: 1px solid #f5f5f5;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-value {
+  font-size: 18px;
+  font-weight: 700;
+  color: #2c6ecb;
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: #666;
+}
+
+/* 筛选区域 */
+.filter-bar {
+  display: flex;
+  padding: 0 16px;
+  margin-bottom: 12px;
+  gap: 10px;
+}
+
+.filter-picker {
+  flex: 1;
+  background-color: white;
+  border-radius: 8px;
+  padding: 10px 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.picker-view {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #333;
+}
+
+/* 安全须知列表 */
+.guidelines-list {
+  padding: 0 16px 20px;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.empty-text {
+  color: #999;
+  font-size: 14px;
+  margin: 16px 0;
+}
+
+.empty-add-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #2c6ecb;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.empty-add-btn icon {
+  margin-right: 4px;
+}
+
+/* 列表项样式 */
+.guideline-item {
+  background-color: white;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  position: relative;
+}
+
+.guideline-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.guideline-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  flex: 1;
+  margin-right: 10px;
+  line-height: 1.3;
+}
+
+.guideline-status {
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.guideline-status.active {
+  background-color: rgba(76, 175, 80, 0.1);
+  color: #4caf50;
+}
+
+.guideline-status.draft {
+  background-color: rgba(153, 153, 153, 0.1);
+  color: #999;
+}
+
+.guideline-status.inactive {
+  background-color: rgba(255, 152, 0, 0.1);
+  color: #ff9800;
+}
+
+.guideline-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+}
+
+.meta-item {
+  font-size: 12px;
+  color: #666;
+  display: flex;
+  align-items: center;
+}
+
+.meta-item::before {
+  content: "•";
+  font-size: 8px;
+  margin-right: 4px;
+  color: #ccc;
+}
+
+.guideline-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.action-btn {
+  font-size: 13px;
+  padding: 5px 12px;
+  border-radius: 4px;
+  line-height: 1;
+}
+
+.action-btn.edit {
+  background-color: #f5f7fa;
+  color: #333;
+}
+
+.action-btn.view {
+  background-color: #2c6ecb;
+  color: white;
+}
+
+/* 适配不同屏幕 */
+@media (max-width: 320px) {
+  .guideline-meta {
+    flex-direction: column;
+    gap: 4px;
+  }
+  
+  .meta-item {
+    font-size: 11px;
+  }
+}
+    

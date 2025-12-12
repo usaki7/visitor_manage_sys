@@ -1,0 +1,203 @@
+/* 基础样式 */
+.container {
+  min-height: 100vh;
+  background-color: #f5f7fa;
+  padding-bottom: 60rpx;
+}
+
+/* 导航栏 - 美化渐变背景 */
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 80rpx;
+  width: 100%;
+  padding: 0 30rpx;
+  background: linear-gradient(to right, #007AFF, #00C6FF);
+  position: relative;
+  box-shadow: 0 2rpx 10rpx rgba(0, 122, 255, 0.2);
+}
+
+.nav-left {
+  width: 60rpx;
+  height: 100rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #fff;
+  flex: 1;
+  text-align: center;
+}
+
+.nav-right {
+  width: 60rpx;
+}
+
+/* 表单容器 */
+.form-container {
+  padding: 30rpx;
+}
+
+/* 表单卡片 - 增强立体感 */
+.form-card {
+  background-color: #fff;
+  border-radius: 20rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+/* 卡片标题 */
+.card-title {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #333;
+  margin-top: 15%;
+  padding: 28rpx 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+  background-color: #fafafa;
+}
+
+/* 表单项目 */
+.form-item {
+  display: flex;
+  align-items: center;
+  padding: 0 30rpx;
+  height: 100rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.form-item:last-child {
+  border-bottom: none;
+}
+
+/* 表单项标签 */
+.item-label {
+  width: 180rpx;
+  font-size: 28rpx;
+  color: #666;
+}
+
+.required {
+  color: #ff4d4f;
+  margin-left: 5rpx;
+}
+
+/* 输入区域 */
+.item-input {
+  flex: 1;
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+/* 输入框样式 - 调整为较小尺寸 */
+.input-control {
+  width: 100%;
+  height: 60rpx;
+  line-height: 60rpx;
+  font-size: 28rpx;
+  color: #333;
+  padding-right: 40rpx;
+}
+
+.input-control::placeholder {
+  color: #c9c9c9;
+}
+
+/* 密码显示切换图标 */
+.eye-icon {
+  position: absolute;
+  right: 10rpx;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* 选择器样式 */
+.select-input {
+  padding-right: 10rpx;
+}
+
+.picker-view {
+  width: 100%;
+  font-size: 28rpx;
+  color: #333;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.picker-view:empty::after {
+  content: '请选择';
+  color: #c9c9c9;
+}
+
+.arrow-icon {
+  position: absolute;
+  right: 10rpx;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* 提交按钮区域 */
+.submit-area {
+  padding: 40rpx 30rpx 20rpx;
+}
+
+.submit-btn {
+  width: 100%;
+  height: 100rpx;
+  line-height: 100rpx;
+  font-size: 32rpx;
+  font-weight: 500;
+  border-radius: 16rpx;
+  background: linear-gradient(to right, #007AFF, #00C6FF);
+  color: #fff;
+  box-shadow: 0 6rpx 20rpx rgba(0, 122, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.submit-btn::after {
+  border: none;
+}
+
+.submit-btn:disabled {
+  background: #d1d5db;
+  box-shadow: none;
+  color: #9ca3af;
+}
+
+/* 错误提示 */
+.toast-error {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  padding: 20rpx 30rpx;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  z-index: 100;
+  max-width: 80%;
+  text-align: center;
+  animation: fadeIn 0.3s, fadeOut 0.3s 2.7s;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}

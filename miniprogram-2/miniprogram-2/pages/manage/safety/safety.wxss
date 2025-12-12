@@ -1,0 +1,341 @@
+/* 基础样式重置 */
+page {
+  background-color: #f5f7fa;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+/* 顶部导航栏 */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 44px;
+  padding: 0 16px;
+  background-color: #2c6ecb;
+  color: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-title {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.navbar-right {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 主要内容区 */
+.container {
+  min-height: calc(100vh - 44px);
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+/* 欢迎信息 */
+.welcome-section {
+  margin-bottom: 20px;
+  padding: 16px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.welcome-text {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.date-text {
+  font-size: 14px;
+  color: #666;
+}
+
+/* 统计卡片网格 */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background-color: white;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease;
+}
+
+.stat-card:active {
+  transform: scale(0.98);
+}
+
+.stat-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12px;
+}
+
+.stat-info {
+  flex: 1;
+}
+
+.stat-value {
+  font-size: 18px;
+  font-weight: 700;
+  display: block;
+  color: #333;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: #666;
+}
+
+/* 统计卡片颜色 */
+.stat-card.primary .stat-icon {
+  background-color: rgba(44, 110, 203, 0.1);
+  color: #2c6ecb;
+}
+
+.stat-card.secondary .stat-icon {
+  background-color: rgba(76, 175, 80, 0.1);
+  color: #4caf50;
+}
+
+.stat-card.warning .stat-icon {
+  background-color: rgba(255, 152, 0, 0.1);
+  color: #ff9800;
+}
+
+.stat-card.success .stat-icon {
+  background-color: rgba(0, 188, 212, 0.1);
+  color: #00bcd4;
+}
+
+/* 通用区块样式 */
+.section {
+  margin-bottom: 24px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+}
+
+/* 按钮样式 */
+.add-btn, .export-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  line-height: 1;
+}
+
+.add-btn {
+  background-color: #2c6ecb;
+  color: white;
+}
+
+.export-btn {
+  background-color: white;
+  color: #2c6ecb;
+  border: 1px solid #2c6ecb;
+}
+
+.add-btn icon, .export-btn icon {
+  margin-right: 4px;
+}
+
+/* 安全须知卡片网格 */
+.guideline-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.guideline-card {
+  background-color: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.guideline-card:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
+}
+
+.guideline-header {
+  padding: 12px 16px;
+  color: white;
+  font-weight: 500;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.guideline-type {
+  font-size: 14px;
+}
+
+.guideline-count {
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+.guideline-content {
+  padding: 16px;
+}
+
+.guideline-desc {
+  font-size: 12px;
+  color: #666;
+  line-height: 1.5;
+  margin-bottom: 12px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.guideline-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.action-btn {
+  flex: 1;
+  font-size: 12px;
+  padding: 4px 0;
+  line-height: 1;
+  border-radius: 4px;
+}
+
+.action-btn.edit {
+  background-color: #f5f7fa;
+  color: #333;
+}
+
+.action-btn.view {
+  background-color: #2c6ecb;
+  color: white;
+}
+
+/* 不同类型安全须知的颜色 */
+.guideline-header.ri {
+  background-color: #2c6ecb;
+}
+
+.guideline-header.rs {
+  background-color: #4caf50;
+}
+
+.guideline-header.cs {
+  background-color: #ff9800;
+}
+
+.guideline-header.sh18 {
+  background-color: #e91e63;
+}
+
+/* 安全报告区域 */
+.report-container {
+  background-color: white;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.report-chart {
+  height: 200px;
+  margin-bottom: 16px;
+}
+
+.chart-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.report-list {
+  border-top: 1px solid #f0f0f0;
+  padding-top: 16px;
+}
+
+.report-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.report-item:last-child {
+  border-bottom: none;
+}
+
+.report-title {
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 4px;
+  display: block;
+  font-weight: 500;
+}
+
+.report-meta {
+  font-size: 12px;
+  color: #999;
+}
+
+.report-status {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.status-confirmed {
+  background-color: rgba(76, 175, 80, 0.1);
+  color: #4caf50;
+}
+
+.status-pending {
+  background-color: rgba(255, 152, 0, 0.1);
+  color: #ff9800;
+}
+
+/* 适配不同屏幕尺寸 */
+@media (max-width: 320px) {
+  .stats-grid, .guideline-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .welcome-text {
+    font-size: 16px;
+  }
+}

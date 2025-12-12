@@ -1,0 +1,269 @@
+<view class="page-container">
+  <!-- 顶部导航栏 -->
+  <view class="navbar">
+    <view class="nav-title">匹配安全须知与用户</view>
+    <view class="empty-btn"></view>
+  </view>
+
+  <!-- 步骤指示器 -->
+  <view class="steps-indicator">
+    <view class="step-item {{currentStep === 1 ? 'active' : (currentStep > 1 ? 'completed' : '')}}">
+      <view class="step-number">{{currentStep === 1 ? '1' : (currentStep > 1 ? '✓' : '1')}}</view>
+      <view class="step-text">选项目</view>
+    </view>
+    <view class="step-line {{currentStep > 1 ? 'active' : ''}}"></view>
+    <view class="step-item {{currentStep === 2 ? 'active' : (currentStep > 2 ? 'completed' : '')}}">
+      <view class="step-number">{{currentStep === 2 ? '2' : (currentStep > 2 ? '✓' : '2')}}</view>
+      <view class="step-text">选人员</view>
+    </view>
+    <view class="step-line {{currentStep > 2 ? 'active' : ''}}"></view>
+    <view class="step-item {{currentStep === 3 ? 'active' : (currentStep > 3 ? 'completed' : '')}}">
+      <view class="step-number">{{currentStep === 3 ? '3' : (currentStep > 3 ? '✓' : '3')}}</view>
+      <view class="step-text">选须知</view>
+    </view>
+    <view class="step-line {{currentStep > 3 ? 'active' : ''}}"></view>
+    <view class="step-item {{currentStep === 4 ? 'active' : ''}}">
+      <view class="step-number">{{currentStep === 4 ? '4' : '4'}}</view>
+      <view class="step-text">确认提交</view>
+    </view>
+  </view>
+
+  <!-- 主内容区 -->
+  <scroll-view class="content-scroll" scroll-y style="height: calc(100vh - 48px - 60px - 50px);">
+    <!-- 步骤1：选择项目 -->
+    <view class="step-content" wx:if="{{currentStep === 1}}">
+      <view class="step-title">选择项目</view>
+      <view class="tip-text">仅显示您有权管理的项目</view>
+
+      <view class="project-picker-container">
+        <picker 
+          value="{{selectedProjectIndex}}" 
+          range="{{projectList}}" 
+          range-key="name"
+          bindchange="onProjectChange"
+          disabled="{{loadingProjects}}"
+        >
+          <view class="picker-view">
+            {{loadingProjects ? '加载项目中...' : (projectList.length > 0 ? projectList[selectedProjectIndex].name : '暂无可用项目')}}
+          </view>
+        </picker>
+      </view>
+
+      <view class="empty-tip" wx:if="{{!loadingProjects && projectList.length === 0}}">
+        <icon type="info" size="24" color="#999"></icon>
+        <text>暂无您可管理的项目，请联系系统管理员</text>
+      </view>
+    </view>
+
+    <!-- 步骤2：选择项目人员 -->
+    <view class="step-content" wx:if="{{currentStep === 2}}">
+      <view class="step-title">选择项目参与人员</view>
+
+      <!-- 员工类型筛选器 -->
+      <view class="filter-wrap">
+        <view class="filter-label">员工类型：</view>
+        <picker 
+          value="{{selectedTypeIndex}}" 
+          range="{{typeOptions}}" 
+          bindchange="onTypeChange"
+          class="type-picker"
+        >
+          <view class="picker-inner">{{typeOptions[selectedTypeIndex]}}</view>
+        </picker>
+      </view>
+
+      <!-- 操作栏 -->
+      <view class="action-bar">
+        <button bindtap="toggleSelectAllMembers" class="select-all-btn" plain>
+          {{isSelectAllMembers ? '取消全选' : '全选'}}
+        </button>
+        <view class="selected-count">已选：{{selectedMemberIds.length}}人</view>
+      </view>
+
+      <!-- 加载状态 -->
+      <view class="loading-tip" wx:if="{{loadingMembers}}">
+        <icon type="loading" size="20" color="#2c6ecb"></icon>
+        <text>加载人员中...</text>
+      </view>
+
+      <!-- 人员列表 -->
+      <view class="member-list" wx:if="{{!loadingMembers && filteredMemberList.length > 0}}">
+        <view 
+          wx:for="{{filteredMemberList}}" 
+          wx:key="id"  
+          class="member-item"
+          bindtap="toggleSelectMember" 
+          data-userid="{{item.id}}"  
+        >
+          <!-- 勾选框及对号显示逻辑 -->
+          <view class="checkbox {{selectedMemberMap[item.id] ? 'checked' : ''}}">
+            <icon 
+              type="success" 
+              size="24rpx" 
+              color="#fff" 
+              wx:if="{{selectedMemberMap[item.id]}}"  
+              class="check-icon"
+            ></icon>
+          </view>
+
+          <view class="member-info">
+            <view class="avatar">
+              <image src="/images/default-avatar.png" mode="widthFix"></image>
+            </view>
+
+            <view class="member-detail">
+              <view class="member-name">
+                {{item.name}}
+                <text class="username">（{{item.name}}）</text>
+              </view>
+              <view class="member-role">{{ item.membership_id ? ('成员' + item.membership_id) : '普通成员' }}</view>
+            </view>
+
+            <view class="type-tag internal">
+              项目成员
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 空状态 -->
+      <view class="empty-tip" wx:if="{{!loadingMembers && filteredMemberList.length === 0}}">
+        <icon type="info" size="24" color="#999"></icon>
+        <text>当前项目暂无人员数据</text>
+      </view>
+    </view>
+
+    <!-- 步骤3：选择安全须知 -->
+    <view class="step-content" wx:if="{{currentStep === 3}}">
+      <view class="step-title">选择安全须知</view>
+      <view class="action-bar">
+        <button bindtap="toggleSelectAllGuidelines" class="select-all-btn" plain>
+          {{isSelectAllGuidelines ? '取消全选' : '全选'}}
+        </button>
+        <view class="selected-count">已选：{{selectedGuidelineIds.length}}条</view>
+      </view>
+
+      <view class="loading-tip" wx:if="{{loadingGuidelines}}">
+        <icon type="loading" size="20" color="#2c6ecb"></icon>
+        <text>加载安全须知中...</text>
+      </view>
+
+      <view class="guideline-list" wx:if="{{!loadingGuidelines}}">
+        <block wx:for="{{guidelineGroups}}" wx:for-item="group" wx:key="type">
+          <view class="group-title">{{getTypeName(group.type)}}</view>
+          <view 
+            wx:for="{{group.list}}" 
+            wx:for-item="guide" 
+            wx:key="id" 
+            class="guideline-item"
+            bindtap="toggleSelectGuideline" 
+            data-guideid="{{guide.id}}"
+          >
+            <view class="checkbox {{selectedGuidelineMap[guide.id] ? 'checked' : ''}}">
+              <icon 
+                type="success" 
+                size="18" 
+                color="#fff" 
+                wx:if="{{selectedGuidelineMap[guide.id]}}"
+                class="check-icon"
+              ></icon>
+            </view>
+            <view class="guideline-info">
+              <view class="guideline-title">{{guide.title}}</view>
+              <view class="guideline-meta">
+                <text class="meta-item">版本：{{guide.version}}</text>
+                <text class="meta-item status-{{guide.status}}">{{guide.status === 'active' ? '生效中' : '草稿'}}</text>
+                <text class="meta-item">创建：{{guide.create_time}}</text>
+              </view>
+            </view>
+          </view>
+        </block>
+
+        <view class="empty-tip" wx:if="{{guidelineGroups.length === 0}}">
+          <icon type="info" size="24" color="#999"></icon>
+          <text>该项目暂无安全须知，请先创建</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 步骤4：确认提交 -->
+    <view class="step-content" wx:if="{{currentStep === 4}}">
+      <view class="step-title">确认匹配信息</view>
+      <view class="confirm-card">
+        <view class="confirm-item">
+          <view class="item-label">项目名称</view>
+          <view class="item-value">{{selectedProjectName}}</view>
+        </view>
+
+        <view class="confirm-item">
+          <view class="item-label">匹配人员</view>
+          <view class="item-value" bindtap="toggleMemberDetail">
+            {{selectedMemberIds.length}}人（点击查看详情）
+          </view>
+          <view class="member-detail-list" wx:if="{{showMemberDetail}}">
+            <view wx:for="{{selectedMembers}}" wx:key="id" class="detail-item">
+              {{item.name}}（{{item.name}}）- {{ item.membership_id ? ('成员' + item.membership_id) : '普通成员' }}
+            </view>
+          </view>
+        </view>
+
+        <view class="confirm-item">
+          <view class="item-label">匹配须知</view>
+          <view class="item-value" bindtap="toggleGuidelineDetail">
+            {{selectedGuidelineIds.length}}条（点击查看详情）
+          </view>
+          <view class="guideline-detail-list" wx:if="{{showGuidelineDetail}}">
+            <view wx:for="{{selectedGuidelines}}" wx:key="id" class="detail-item">
+              {{item.title}}（{{getTypeName(item.type)}} · {{item.version}}）
+            </view>
+          </view>
+        </view>
+
+        <view class="confirm-item">
+          <view class="item-label">确认有效期</view>
+          <picker 
+            value="{{selectedValidityIndex}}" 
+            range="{{validityOptions}}" 
+            bindchange="onValidityChange"
+            class="valid-picker"
+          >
+            <view class="picker-inner">{{validityOptions[selectedValidityIndex]}}</view>
+          </picker>
+        </view>
+      </view>
+
+      <view class="submit-tip">
+        <icon type="warn" size="16" color="#FAAD14"></icon>
+        <text>提交后将向选中人员发送通知，请确认信息无误</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 底部按钮 -->
+  <view class="bottom-btn-bar">
+    <button 
+      bindtap="prevStep" 
+      class="prev-btn" 
+      wx:if="{{currentStep > 1}}"
+      plain
+    >
+      上一步
+    </button>
+    <button 
+      bindtap="nextStep" 
+      class="next-btn" 
+      wx:if="{{currentStep < 4}}"
+      disabled="{{isBtnDisabled()}}"
+    >
+      {{currentStep === 3 ? '下一步（确认）' : '下一步'}}
+    </button>
+    <button 
+      bindtap="submitMatch" 
+      class="submit-btn" 
+      wx:if="{{currentStep === 4}}"
+      loading="{{submitting}}"
+    >
+      确认提交
+    </button>
+  </view>
+</view>

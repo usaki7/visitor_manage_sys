@@ -1,0 +1,27 @@
+<!-- 沉底式tabbar容器 -->
+<view class="ctb-wrap">
+  <!-- 菜单项容器（沉底样式） -->
+  <view class="ctb-content">
+    <block wx:for="{{tabs}}" wx:key="index">
+      <view class="ctb-item"
+            data-path="{{item.path}}"
+            catchtap="go">
+        <!-- 图标容器（用阴影表示选中状态） -->
+        <view class="icon-wrapper {{selected===index?'active':''}}">
+          <image 
+            src="{{item.icon}}" 
+            class="icon"
+            mode="aspectFit"
+          />
+        </view>
+        <!-- 文字（用颜色表示选中状态） -->
+        <text class="text {{selected===index?'active':''}}">
+          {{item.text}}
+        </text>
+      </view>
+    </block>
+  </view>
+  
+  <!-- 底部安全区整合 -->
+  <view class="safe-area-inner"></view>
+</view>

@@ -1,0 +1,121 @@
+<!-- 顶部导航栏 -->
+<view class="navbar">
+  <view class="navbar-left" bindtap="navigateBack">
+    <icon type="back" size="20" color="white"></icon>
+  </view>
+  <view class="navbar-title">{{departmentInfo.name || '部门安全须知'}}</view>
+  <view class="navbar-right" bindtap="navigateToAddGuideline">
+    <icon type="add" size="20" color="white"></icon>
+  </view>
+</view>
+
+<!-- 主要内容区 -->
+<scroll-view class="container" scroll-y>
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading-container">
+    <loading class="loading" hidden="{{!loading}}">加载中...</loading>
+  </view>
+
+  <!-- 错误状态 -->
+  <view wx:if="{{error && !loading}}" class="error-container">
+    <text class="error-text">{{error}}</text>
+    <button class="reload-btn" bindtap="reloadData">重新加载</button>
+  </view>
+
+  <!-- 部门信息和统计 -->
+  <view wx:if="{{!loading && !error}}" class="department-header">
+    <view class="department-info">
+      <text class="department-name">{{departmentInfo.name}}</text>
+      <text class="department-desc">{{departmentInfo.description || '暂无部门描述'}}</text>
+    </view>
+    
+    <view class="stats-container">
+      <view class="stat-item">
+        <text class="stat-value">{{stats.total}}</text>
+        <text class="stat-label">总数</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{stats.active}}</text>
+        <text class="stat-label">生效中</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{stats.draft}}</text>
+        <text class="stat-label">草稿</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{stats.inactive}}</text>
+        <text class="stat-label">已下架</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 筛选区域 -->
+  <view wx:if="{{!loading && !error && guidelines.length > 0}}" class="filter-bar">
+    <picker 
+      class="filter-picker" 
+      value="{{selectedProjectIndex}}" 
+      range="{{projectOptions}}" 
+      bindchange="onProjectChange"
+    >
+      <view class="picker-view">
+        <text>{{projectOptions[selectedProjectIndex]}}</text>
+        <icon type="down" size="16"></icon>
+      </view>
+    </picker>
+    
+    <picker 
+      class="filter-picker" 
+      value="{{selectedStatusIndex}}" 
+      range="{{statusOptions}}" 
+      bindchange="onStatusChange"
+    >
+      <view class="picker-view">
+        <text>{{statusOptions[selectedStatusIndex]}}</text>
+        <icon type="down" size="16"></icon>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 安全须知列表 -->
+  <view wx:if="{{!loading && !error}}" class="guidelines-list">
+    <!-- 空状态 -->
+    <view wx:if="{{filteredGuidelines.length === 0}}" class="empty-state">
+      <icon type="info" size="40" color="#ccc"></icon>
+      <text class="empty-text">暂无安全须知数据</text>
+      <button class="empty-add-btn" bindtap="navigateToAddGuideline">
+        <icon type="add" size="16"></icon>
+        <text>添加安全须知</text>
+      </button>
+    </view>
+    
+    <!-- 列表内容 -->
+    <view wx:else>
+      <view class="guideline-item" 
+            wx:for="{{filteredGuidelines}}" 
+            wx:key="id"
+            bindtap="navigateToGuidelineDetail" 
+            data-id="{{item.id}}">
+        <view class="guideline-header">
+          <text class="guideline-title">{{item.title}}</text>
+          <text class="guideline-status {{item.status}}">{{item.status_display}}</text>
+        </view>
+        
+        <view class="guideline-meta">
+          <text class="meta-item project">项目: {{item.project_name}}</text>
+          <text class="meta-item type">类型: {{item.type}}</text>
+          <text class="meta-item date">创建: {{item.create_time}}</text>
+        </view>
+        
+        <view class="guideline-actions" bindtap="stopPropagation">
+          <button class="action-btn edit" bindtap="navigateToEditGuideline" data-id="{{item.id}}">
+            编辑
+          </button>
+          <button class="action-btn view" bindtap="navigateToSingleDetail" data-id="{{item.id}}">
+            查看
+          </button>
+        </view>
+      </view>
+    </view>
+  </view>
+</scroll-view>
+    

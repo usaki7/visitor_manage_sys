@@ -1,0 +1,146 @@
+<view class="container">
+  <!-- 顶部导航栏 - 优化视觉效果 -->
+  <view class="nav-bar">
+    <view class="nav-left" bindtap="onCancel">
+      <icon type="left" size="32" color="#fff"></icon>
+    </view>
+    <view class="nav-title">新增分包商</view>
+    <view class="nav-right"></view> <!-- 已移除右侧按钮 -->
+  </view>
+
+  <form bindsubmit="onSubmit" class="form-container">
+    <!-- 账号基本信息卡片 -->
+    <view class="form-card">
+      <view class="card-title">账号基本信息</view>
+      
+      <view class="form-item">
+        <view class="item-label">用户名 <text class="required">*</text></view>
+        <view class="item-input">
+          <input 
+            name="username" 
+            placeholder="请输入登录用户名（2-20字符）" 
+            value="{{formData.username}}"
+            bindinput="onInputChange"
+            data-field="username"
+            required
+            class="input-control"
+          />
+        </view>
+      </view>
+      
+      <view class="form-item">
+        <view class="item-label">初始密码 <text class="required">*</text></view>
+        <view class="item-input">
+          <input 
+            name="password" 
+            placeholder="请设置初始密码（6-20字符）" 
+            type="{{showPassword ? 'text' : 'password'}}"
+            value="{{formData.password}}"
+            bindinput="onInputChange"
+            data-field="password"
+            required
+            class="input-control"
+          />
+          <icon 
+            class="eye-icon"
+            type="{{showPassword ? 'eye-o' : 'eye'}}" 
+            size="24" 
+            color="#999"
+            bindtap="togglePassword"
+          ></icon>
+        </view>
+      </view>
+      
+      <view class="form-item">
+        <view class="item-label">手机号 <text class="required">*</text></view>
+        <view class="item-input">
+          <input 
+            name="phone" 
+            placeholder="请输入11位手机号" 
+            type="number"
+            value="{{formData.phone}}"
+            bindinput="onInputChange"
+            data-field="phone"
+            required
+            maxlength="11"
+            class="input-control"
+          />
+        </view>
+      </view>
+      
+      <view class="form-item">
+        <view class="item-label">邮箱</view>
+        <view class="item-input">
+          <input 
+            name="email" 
+            placeholder="请输入邮箱（选填）" 
+            type="text"
+            value="{{formData.email}}"
+            bindinput="onInputChange"
+            data-field="email"
+            class="input-control"
+          />
+        </view>
+      </view>
+    </view>
+
+    <!-- 公司与角色信息卡片 -->
+    <view class="form-card">
+      <view class="card-title">公司与角色信息</view>
+      
+      <view class="form-item">
+        <view class="item-label">所属公司 <text class="required">*</text></view>
+        <view class="item-input select-input">
+          <picker 
+            mode="selector"
+            range="{{companyList}}"
+            range-key="company_name"
+            value="{{selectedCompanyIndex}}"
+            bindchange="onCompanyChange"
+          >
+            <view class="picker-view">
+              {{selectedCompanyIndex !== null ? companyList[selectedCompanyIndex].company_name : '请选择所属公司'}}
+            </view>
+          </picker>
+          <icon type="arrowright" size="24" color="#999" class="arrow-icon"></icon>
+        </view>
+      </view>
+      
+      <view class="form-item">
+        <view class="item-label">角色类型 <text class="required">*</text></view>
+        <view class="item-input select-input">
+          <picker 
+            mode="selector"
+            range="{{roleList}}"
+            range-key="name"
+            value="{{selectedRoleIndex}}"
+            bindchange="onRoleChange"
+          >
+            <view class="picker-view">
+              {{selectedRoleIndex !== null ? roleList[selectedRoleIndex].name : '请选择角色类型'}}
+            </view>
+          </picker>
+          <icon type="arrowright" size="24" color="#999" class="arrow-icon"></icon>
+        </view>
+      </view>
+    </view>
+
+    <!-- 提交按钮区域 - 优化样式 -->
+    <view class="submit-area">
+      <button 
+        type="primary" 
+        form-type="submit"
+        class="submit-btn"
+        loading="{{loading}}"
+        disabled="{{loading}}"
+      >
+        {{loading ? '创建中...' : '确认创建'}}
+      </button>
+    </view>
+  </form>
+
+  <!-- 错误提示弹窗 -->
+  <view class="toast-error" wx:if="{{showError}}">
+    <text>{{errorMsg}}</text>
+  </view>
+</view>

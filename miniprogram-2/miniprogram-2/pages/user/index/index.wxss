@@ -1,0 +1,278 @@
+/* pages/user/index/index.wxss */
+/* 全局基础样式重置 */
+page {
+  margin: 0;
+  padding: 0;
+  background-color: #f5f7fa;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 1. 顶部导航栏（不变） */
+.nav-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 48px;
+  background-color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  z-index: 99;
+}
+.nav-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+  padding: 0 20px;
+}
+.nav-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333333;
+}
+.avatar-wrap {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid #f0f2f5;
+}
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 2. 主内容区（不变） */
+.content-scroll {
+  position: fixed;
+  top: 48px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow-y: auto;
+  padding-bottom: calc(50px + env(safe-area-inset-bottom));
+}
+.content-inner {
+  padding: 24px 16px;
+}
+
+/* 欢迎与日期区（不变） */
+.welcome-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+.welcome-text {
+  font-size: 16px;
+  color: #333333;
+  font-weight: 500;
+}
+.current-date {
+  font-size: 14px;
+  color: #999999;
+}
+
+/* 已签到状态提示（不变） */
+.status-tip {
+  text-align: center;
+  font-size: 15px;
+  color: #4CAF50;
+  padding: 16px;
+  background-color: #f1f8e9;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+/* 安全须知列表（主页核心样式，保留） */
+.guideline-list {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+.list-header {
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #f0f2f5;
+}
+.header-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333333;
+}
+.guideline-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 8px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.guideline-item:last-child {
+  margin-bottom: 0;
+}
+.guideline-item:hover {
+  background-color: #fafafa;
+}
+.item-unread {
+  background-color: #f0f7ff;
+  border-left: 4px solid #4080ff;
+}
+.item-read {
+  background-color: #f9f9f9;
+  border-left: 4px solid #e5e6eb;
+}
+.item-title {
+  font-size: 15px;
+  color: #333333;
+  max-width: 70%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.item-read .item-title {
+  color: #999999;
+}
+.item-status {
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 12px;
+}
+.item-unread .item-status {
+  background-color: #4080ff;
+  color: #ffffff;
+}
+.item-read .item-status {
+  background-color: #e5e6eb;
+  color: #999999;
+}
+
+/* 功能按钮区（不变） */
+.func-grid {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.func-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #ffffff;
+  padding: 16px 0;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.func-item:active {
+  transform: scale(0.98);
+}
+.func-item-enabled {
+  background-color: #f0f7ff;
+}
+.func-item-enabled .func-text {
+  color: #4080ff;
+  font-weight: 600;
+}
+.func-item-disabled {
+  background-color: #f9f9f9;
+  cursor: not-allowed;
+}
+.func-item-disabled:active {
+  transform: none;
+}
+.func-item-disabled .func-text {
+  color: #999999;
+}
+.func-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+.func-item-disabled .func-icon {
+  background-color: #f2f2f2;
+}
+.func-icon image {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+.func-text {
+  font-size: 14px;
+  color: #333333;
+}
+
+/* 签到提示（不变） */
+.checkin-tip {
+  text-align: center;
+  font-size: 12px;
+  color: #ff4d4f;
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+/* 4. 底部TabBar（不变） */
+.tab-bar-container {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  min-height: 50px;
+  padding-bottom: env(safe-area-inset-bottom);
+  background-color: #ffffff;
+  z-index: 98;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 新增：已读/未读状态图标样式（适配列表项标识） */
+.status-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+.status-icon {
+  width: 24rpx;
+  height: 24rpx;
+}
+
+/* 位置权限提示样式 */
+.permission-tip {
+  text-align: center;
+  font-size: 12px;
+  color: #ff4d4f;
+  margin: 10px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+/* 前往设置按钮样式（轻量风格） */
+.open-setting-btn {
+  font-size: 12px;
+  color: #4080ff;
+  background: none;
+  padding: 0;
+  margin: 0;
+  height: auto;
+  line-height: normal;
+}
+/* 清除默认按钮边框 */
+.open-setting-btn::after {
+  border: none;
+}

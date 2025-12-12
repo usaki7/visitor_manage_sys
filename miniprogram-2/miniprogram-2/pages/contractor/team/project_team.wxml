@@ -1,0 +1,274 @@
+<!-- 项目人员管理页面 -->
+<view class="page-container">
+    <!-- 顶部导航栏 - 保留返回按钮 -->
+    <view class="nav-bar">
+        <view class="nav-left" bindtap="navBack">
+            <image src="/images/back_arrow.png" class="back-icon" mode="aspectFit"></image>
+        </view>
+        <view class="nav-title">{{projectName}} - 人员管理</view>
+        <view class="nav-right">
+            <image src="/images/add-project.png" class="more-icon" mode="aspectFit"></image>
+        </view>
+    </view>
+
+    <!-- 主要内容区 -->
+    <scroll-view class="content-scroll" scroll-y="true">
+        <view class="content-container">
+            <!-- 项目信息卡片 -->
+            <view class="project-card">
+                <view class="project-info">
+                    <view class="project-name">{{projectInfo.name}}</view>
+                    <view class="project-code">项目编号: {{projectInfo.code}}</view>
+                </view>
+                <view class="project-actions">
+                    <button class="batch-import-btn" bindtap="showBatchImportModal">
+                        <image src="/images/icons/data_export.png" class="btn-icon" mode="aspectFit"></image>
+                        批量导入
+                    </button>
+                    <button class="add-staff-btn" bindtap="showAddStaffModal">
+                        <image src="/images/add-project.png" class="btn-icon" mode="aspectFit"></image>
+                        新增人员
+                    </button>
+                </view>
+            </view>
+
+            <!-- 统计卡片 -->
+            <view class="stats-grid">
+                <view class="stat-card">
+                    <view class="stat-info">
+                        <view class="stat-label">总人数</view>
+                        <view class="stat-value">{{stats.totalCount}}</view>
+                    </view>
+                    <view class="stat-icon">
+                        <image src="/images/ctb/team.png" mode="aspectFit"></image>
+                    </view>
+                    <view class="stat-trend">
+                        <image src="/images/contractor/up.png" class="trend-icon" mode="aspectFit"></image>
+                        <text class="trend-text">较上周 +{{stats.weekChange}}</text>
+                    </view>
+                </view>
+                
+                <view class="stat-card">
+                    <view class="stat-info">
+                        <view class="stat-label">现场施工人员</view>
+                        <view class="stat-value">{{stats.workerCount}}</view>
+                    </view>
+                    <view class="stat-icon worker-icon">
+                        <image src="/images/contractor/worker.png" mode="aspectFit"></image>
+                    </view>
+                    <view class="stat-trend">
+                        <image src="/images/contractor/up.png" class="trend-icon" mode="aspectFit"></image>
+                        <text class="trend-text">较上周 +{{stats.workerWeekChange}}</text>
+                    </view>
+                </view>
+                
+                <view class="stat-card">
+                    <view class="stat-info">
+                        <view class="stat-label">访问者</view>
+                        <view class="stat-value">{{stats.visitorCount}}</view>
+                    </view>
+                    <view class="stat-icon visitor-icon">
+                        <image src="/images/contractor/visitor.png" mode="aspectFit"></image>
+                    </view>
+                    <view class="stat-trend {{stats.visitorWeekChange < 0 ? 'down' : ''}}">
+                        <image src="{{stats.visitorWeekChange < 0 ? '/images/contractor/down.png' : '/images/contractor/up.png'}}" class="trend-icon" mode="aspectFit"></image>
+                        <text class="trend-text">较上周 {{stats.visitorWeekChange >= 0 ? '+' : ''}}{{stats.visitorWeekChange}}</text>
+                    </view>
+                </view>
+            </view>
+
+            <!-- 搜索和筛选 -->
+            <view class="search-filter-bar">
+                <view class="search-input">
+                    <image src="/images/search.png" class="search-icon" mode="aspectFit"></image>
+                    <input 
+                        type="text" 
+                        placeholder="搜索姓名、手机号或身份证号" 
+                        value="{{searchKey}}"
+                        bindinput="onSearchInput"
+                    />
+                </view>
+                
+                <view class="filter-row">
+                    <picker class="filter-picker" bindchange="onRoleChange" value="{{roleIndex}}" range="{{roles}}">
+                        <view class="picker-view">
+                            {{roles[roleIndex]}}
+                            <image src="/images/contractor/down.png" class="picker-arrow" mode="aspectFit"></image>
+                        </view>
+                    </picker>
+                    
+                    <picker class="filter-picker" bindchange="onStatusChange" value="{{statusIndex}}" range="{{statuses}}">
+                        <view class="picker-view">
+                            {{statuses[statusIndex]}}
+                            <image src="/images/contractor/down.png" class="picker-arrow" mode="aspectFit"></image>
+                        </view>
+                    </picker>
+                </view>
+            </view>
+
+            <!-- 人员列表 -->
+            <view class="staff-list-container">
+                <view class="list-header">
+                    <text class="list-title">人员列表</text>
+                    <text class="list-count">(共 {{totalCount}} 人)</text>
+                </view>
+                
+                <!-- 列表头部 -->
+                <view class="staff-list-header">
+                    <view class="header-item name-column">姓名</view>
+                    <view class="header-item role-column">角色</view>
+                    <view class="header-item phone-column">手机号</view>
+                    <view class="header-item expiry-column">有效期</view>
+                    <view class="header-item status-column">状态</view>
+                    <view class="header-item action-column">操作</view>
+                </view>
+                
+                <!-- 列表内容 -->
+                <view class="staff-list">
+                    <block wx:for="{{staffList}}" wx:key="id">
+                        <view class="staff-item">
+                            <view class="staff-info name-column">
+                                <view class="avatar">{{item.name.charAt(0)}}</view>
+                                <view class="text-info">
+                                    <view class="staff-name">{{item.name}}</view>
+                                    <view class="id-card">{{item.idCard}}</view>
+                                </view>
+                            </view>
+                            
+                            <view class="staff-info role-column">
+                                <view class="role-tag {{item.role === 'worker' ? 'worker-tag' : 'visitor-tag'}}">
+                                    {{item.role === 'worker' ? '现场施工人员' : '访问者'}}
+                                </view>
+                            </view>
+                            
+                            <view class="staff-info phone-column">
+                                <text>{{item.phone}}</text>
+                            </view>
+                            
+                            <view class="staff-info expiry-column">
+                                <text>{{item.expiryDate}}</text>
+                            </view>
+                            
+                            <view class="staff-info status-column">
+                                <view class="status-tag {{item.status === 'active' ? 'active-tag' : 'expired-tag'}}">
+                                    {{item.status === 'active' ? '有效' : '已过期'}}
+                                </view>
+                            </view>
+                            
+                            <view class="staff-info action-column">
+                                <view class="action-buttons">
+                                    <button class="edit-btn" bindtap="editStaff" data-item="{{item}}">
+                                        <image src="/images/icons/edit_project.png" class="action-icon" mode="aspectFit"></image>
+                                    </button>
+                                    <button class="delete-btn" bindtap="deleteStaff" data-id="{{item.id}}">
+                                        <image src="/images/icons/terminate_project.png" class="action-icon" mode="aspectFit"></image>
+                                    </button>
+                                </view>
+                            </view>
+                        </view>
+                    </block>
+                </view>
+                
+                <!-- 空状态 -->
+                <view wx:if="{{staffList.length === 0 && !loading}}" class="empty-state">
+                    <image src="/images/empty_record.png" class="empty-icon" mode="aspectFit"></image>
+                    <text class="empty-text">暂无人员数据</text>
+                </view>
+                
+                <!-- 加载状态 -->
+                <view wx:if="{{loading}}" class="loading-state">
+                    <view class="spinner"></view>
+                    <text class="loading-text">加载中...</text>
+                </view>
+            </view>
+            
+            <!-- 分页 -->
+            <view wx:if="{{staffList.length > 0 && !loading}}" class="pagination">
+                <button class="page-btn prev-btn" bindtap="prevPage" disabled="{{currentPage === 1}}">
+                    <image src="/images/icons/project.png" class="page-icon" mode="aspectFit"></image>
+                </button>
+                <view class="page-info">
+                    <text>{{currentPage}} / {{totalPages}}</text>
+                </view>
+                <button class="page-btn next-btn" bindtap="nextPage" disabled="{{currentPage === totalPages}}">
+                    <image src="/images/contractor/right.png" class="page-icon" mode="aspectFit"></image>
+                </button>
+            </view>
+        </view>
+    </scroll-view>
+
+    <!-- 批量导入弹窗 -->
+    <view wx:if="{{showBatchImportModal}}" class="modal-overlay" bindtap="hideBatchImportModal">
+        <view class="modal-container" catchtap="stopPropagation">
+            <view class="modal-header">
+                <text class="modal-title">批量导入用户</text>
+                <image src="/images/icons/terminate_project.png" class="modal-close" mode="aspectFit" catchtap="hideBatchImportModal"></image>
+            </view>
+            
+            <view class="modal-body">
+                <view class="upload-area" catchtap="chooseExcelFile">
+                    <image src="/images/icons/data_export.png" class="excel-icon" mode="aspectFit"></image>
+                    <text class="upload-text">点击选择Excel文件</text>
+                    <text class="upload-hint">支持 .xlsx 或 .xls 格式文件</text>
+                    
+                    <view wx:if="{{selectedExcelFile}}" class="selected-file">
+                        <text class="file-name">{{selectedExcelFile.name}}</text>
+                        <text class="file-size">({{selectedExcelFile.size}})</text>
+                        <image src="/images/icons/terminate_project.png" class="file-close" mode="aspectFit" catchtap="clearSelectedFile"></image>
+                    </view>
+                </view>
+                
+                <!-- 导入进度 -->
+                <view wx:if="{{importProgress.processing}}" class="import-progress">
+                    <progress percent="{{(importProgress.success + importProgress.fail) / importProgress.total * 100 || 0}}" stroke-width="4" />
+                    <view class="progress-text">
+                        处理中: {{importProgress.success + importProgress.fail}}/{{importProgress.total}}
+                    </view>
+                </view>
+                
+                <view class="import-actions">
+                    <button class="template-btn" catchtap="downloadTemplate">
+                        <image src="/images/icons/data_export.png" class="action-icon" mode="aspectFit"></image>
+                        查看导入模板
+                    </button>
+                    <button class="help-btn" catchtap="showImportHelp">
+                        <image src="/images/icons/modal_warn.png" class="action-icon" mode="aspectFit"></image>
+                        导入说明
+                    </button>
+                </view>
+                
+                <view class="import-format-example">
+                    <text class="example-title">Excel格式示例:</text>
+                    <view class="example-table">
+                        <view class="example-header">
+                            <text class="example-cell">username</text>
+                            <text class="example-cell">password</text>
+                            <text class="example-cell">phone</text>
+                            <text class="example-cell">role</text>
+                            <text class="example-cell">email</text>
+                        </view>
+                        <view class="example-row">
+                            <text class="example-cell">zhang_san</text>
+                            <text class="example-cell">Password123</text>
+                            <text class="example-cell">13800138000</text>
+                            <text class="example-cell">3</text>
+                            <text class="example-cell">zhangsan@gmail.com</text>
+                        </view>
+                        <view class="example-row">
+                            <text class="example-cell">li_si</text>
+                            <text class="example-cell">Password456</text>
+                            <text class="example-cell">13900139000</text>
+                            <text class="example-cell">4</text>
+                            <text class="example-cell">lisi@gmail.com</text>
+                        </view>
+                    </view>
+                </view>
+                
+                <view class="form-actions">
+                    <button class="cancel-btn" catchtap="hideBatchImportModal">取消</button>
+                    <button class="confirm-btn" catchtap="confirmImport" disabled="{{!selectedExcelFile || importProgress.processing}}">确认导入</button>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>

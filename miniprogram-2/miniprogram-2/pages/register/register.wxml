@@ -1,0 +1,161 @@
+<view class="container">
+    <!-- 顶部装饰条 -->
+    <view class="top-bar"></view>
+    
+    <view class="logo-container">
+        <image class="logo" src="/images/logo.png" mode="aspectFit" />
+        <text class="app-name">项目管理助手</text>
+        <text class="page-desc">创建新账号</text>
+    </view>
+    
+    <!-- 卡片式表单容器 -->
+    <view class="form-card">
+        <!-- 用户名输入 -->
+        <view class="input-group {{usernameFocus ? 'focused' : ''}}">
+            <view class="input-icon">
+                <text class="iconfont icon-user"></text>
+            </view>
+            <input 
+                type="text" 
+                placeholder="请输入用户名" 
+                bindinput="onUsernameInput"
+                bindfocus="onUsernameFocus"
+                bindblur="onUsernameBlur"
+                value="{{username}}"
+                maxlength="20"
+            />
+        </view>
+        <!-- 用户名错误提示 -->
+        <view class="error-tip" wx:if="{{errors.username}}">{{errors.username}}</view>
+        
+        <!-- 手机号输入 -->
+        <view class="input-group {{phoneFocus ? 'focused' : ''}}">
+            <view class="input-icon">
+                <text class="iconfont icon-phone"></text>
+            </view>
+            <input 
+                type="number" 
+                placeholder="请输入手机号" 
+                bindinput="onPhoneInput"
+                bindfocus="onPhoneFocus"
+                bindblur="onPhoneBlur"
+                value="{{phone}}"
+                maxlength="11"
+            />
+        </view>
+        <!-- 手机号错误提示 -->
+        <view class="error-tip" wx:if="{{errors.phone}}">{{errors.phone}}</view>
+        
+        <!-- 密码输入 -->
+        <view class="input-group {{passwordFocus ? 'focused' : ''}}">
+            <view class="input-icon">
+                <text class="iconfont icon-lock"></text>
+            </view>
+            <input 
+                type="{{showPassword ? 'text' : 'password'}}" 
+                placeholder="请设置密码（6-20位）" 
+                bindinput="onPasswordInput"
+                bindfocus="onPasswordFocus"
+                bindblur="onPasswordBlur"
+                value="{{password}}"
+                maxlength="20"
+            />
+            <text 
+                class="toggle-btn" 
+                bindtap="togglePassword"
+            >
+                {{showPassword ? '隐藏' : '显示'}}
+            </text>
+        </view>
+        <!-- 密码错误提示 -->
+        <view class="error-tip" wx:if="{{errors.password}}">{{errors.password}}</view>
+        
+        <!-- 确认密码 -->
+        <view class="input-group {{confirmFocus ? 'focused' : ''}}">
+            <view class="input-icon">
+                <text class="iconfont icon-lock"></text>
+            </view>
+            <input 
+                type="{{showConfirmPassword ? 'text' : 'password'}}" 
+                placeholder="请确认密码" 
+                bindinput="onConfirmPasswordInput"
+                bindfocus="onConfirmFocus"
+                bindblur="onConfirmBlur"
+                value="{{confirmPassword}}"
+                maxlength="20"
+            />
+            <text 
+                class="toggle-btn" 
+                bindtap="toggleConfirmPassword"
+            >
+                {{showConfirmPassword ? '隐藏' : '显示'}}
+            </text>
+        </view>
+        <!-- 确认密码错误提示 -->
+        <view class="error-tip" wx:if="{{errors.confirmPassword}}">{{errors.confirmPassword}}</view>
+        
+        <!-- 角色选择 -->
+        <view class="input-group selector {{roleFocus ? 'focused' : ''}}">
+            <view class="input-icon">
+                <text class="iconfont icon-role"></text>
+            </view>
+            <picker 
+                mode="selector" 
+                range="{{roleOptions}}" 
+                value="{{roleIndex}}" 
+                bindchange="onRoleChange"
+                bindfocus="onRoleFocus"
+                bindblur="onRoleBlur"
+            >
+                <view class="picker-view">
+                    {{roleOptions[roleIndex] || '请选择角色类型'}}
+                </view>
+            </picker>
+            <view class="selector-arrow"></view>
+        </view>
+        <!-- 角色错误提示 -->
+        <view class="error-tip" wx:if="{{errors.role}}">{{errors.role}}</view>
+        
+        <!-- 所属公司选择 -->
+        <view class="input-group selector {{companyFocus ? 'focused' : ''}}">
+            <view class="input-icon">
+                <text class="iconfont icon-company"></text>
+            </view>
+            <picker 
+                mode="selector" 
+                range="{{companyNames}}" 
+                value="{{companyIndex}}" 
+                bindchange="onCompanyChange"
+                bindfocus="onCompanyFocus"
+                bindblur="onCompanyBlur"
+            >
+                <view class="picker-view">
+                    {{companyNames[companyIndex] || '请选择所属公司'}}  <!-- 显示选中的名称 -->
+                </view>
+            </picker>
+            <view class="selector-arrow"></view>
+        </view>
+        <!-- 公司错误提示 -->
+        <view class="error-tip" wx:if="{{errors.company}}">{{errors.company}}</view>
+        
+        <!-- 注册按钮 -->
+        <button 
+            class="register-btn" 
+            bindtap="onRegister"
+            disabled="{{isButtonDisabled}}"
+            hover-class="btn-hover"
+        >
+            注册账号
+        </button>
+    </view>
+    
+    <!-- 已有账号 -->
+    <view class="login-link">
+        <text>已有账号？</text>
+        <navigator url="/pages/login/login" class="link">立即登录</navigator>
+    </view>
+    
+    <view class="copyright">
+        <text>© 2025 项目管理助手 版权所有</text>
+    </view>
+</view>

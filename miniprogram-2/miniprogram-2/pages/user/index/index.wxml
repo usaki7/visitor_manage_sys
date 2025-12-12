@@ -1,0 +1,96 @@
+<!-- pages/user/index/index.wxml -->
+<view class="user-home">
+  <!-- 顶部导航栏（不变） -->
+  <view class="nav-bar">
+    <view class="nav-inner">
+      <text class="nav-title">员工签到</text>
+      <view class="avatar-wrap" bindtap="gotoProfile">
+        <image 
+          src="{{userInfo.avatar || '/images/user-avatar-default.png'}}" 
+          mode="cover" 
+          class="avatar-img"
+        ></image>
+      </view>
+    </view>
+  </view>
+
+  <!-- 主内容区 -->
+  <scroll-view class="content-scroll" scroll-y>
+    <view class="content-inner">
+      <!-- 欢迎与日期区（不变） -->
+      <view class="welcome-section">
+        <text class="welcome-text">您好，{{userInfo.nickname || '普通用户'}}</text>
+        <text class="current-date">{{currentDate}}</text>
+      </view>
+
+      <!-- 已签到状态提示（不变） -->
+      <view class="status-tip" wx:if="{{isSignedToday}}">
+        ✅ 今日已完成签到，无需重复操作
+      </view>
+
+      <!-- 安全须知列表（核心调整：强化已读/未读标识） -->
+      <view class="guideline-list" wx:if="{{!isSignedToday}}">
+        <view class="list-header">
+          <text class="header-title">请确认以下安全须知（{{readCount}}/{{guidelineList.length}}）</text>
+        </view>
+        <!-- 列表项：点击跳转详情页，用图标+文字区分状态 -->
+        <view 
+          class="guideline-item {{item.isRead ? 'item-read' : 'item-unread'}}"
+          wx:for="{{guidelineList}}"
+          wx:key="id"
+          bindtap="gotoGuidelineDetail"  
+          data-id="{{item.id}}"
+        >
+          <text class="item-title">{{item.title}}</text>
+          <!-- 已读/未读标识：图标+文字 -->
+          <view class="status-wrapper">
+            <text class="item-status">{{item.isRead ? '已阅读' : '未阅读'}}</text>
+            <image 
+              src="{{item.isRead ? '/images/icon-checked.png' : '/images/icon-unchecked.png'}}" 
+              mode="widthFix" 
+              class="status-icon"
+            ></image>
+          </view>
+        </view>
+      </view>
+
+      <!-- 功能按钮区（不变） -->
+      <view class="func-grid" wx:if="{{!isSignedToday}}">
+        <view class="func-item" bindtap="gotoHistory">
+          <view class="func-icon">
+            <image src="/images/icon-history.png" mode="widthFix"></image>
+          </view>
+          <text class="func-text">签到历史</text>
+        </view>
+        <view 
+          class="func-item {{isAllGuidelineRead ? 'func-item-enabled' : 'func-item-disabled'}}"
+          bindtap="{{isAllGuidelineRead ? 'handleCheckin' : ''}}"
+        >
+          <view class="func-icon">
+            <image 
+              src="{{isAllGuidelineRead ? '/images/icon-checkin.png' : '/images/icon-checkin-disabled.png'}}" 
+              mode="widthFix"
+            ></image>
+          </view>
+          <text class="func-text">立即签到</text>
+        </view>
+      </view>
+
+      <!-- 签到提示（不变） -->
+      <view class="checkin-tip" wx:if="{{!isSignedToday && !isAllGuidelineRead}}">
+        ⚠️ 需确认所有安全须知才能签到
+      </view>
+
+      <!-- 新增：位置权限提示（未签到且权限未授予时显示） -->
+      <view class="permission-tip" wx:if="{{!isSignedToday && showPermissionTip}}">
+        ⚠️ 请开启位置权限后再进行签到
+        <button class="open-setting-btn" bindtap="openSetting">前往设置</button>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 底部TabBar（不变） -->
+  <view class="tab-bar-container">
+    <contractor-tab-bar selected="{{0}}" role="{{4}}" />
+  </view>
+</view>

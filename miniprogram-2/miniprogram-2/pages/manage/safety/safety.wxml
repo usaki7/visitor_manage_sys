@@ -1,0 +1,162 @@
+<!-- 顶部导航栏 -->
+<view class="navbar">
+  <view class="navbar-title">安全管理系统</view>
+  <view class="navbar-right">
+  </view>
+</view>
+
+<!-- 主要内容区 -->
+<scroll-view class="container" scroll-y>
+  <!-- 欢迎信息 -->
+  <view class="welcome-section">
+    <text class="welcome-text">欢迎回来，管理员</text>
+    <text class="date-text">{{currentDate}}</text>
+  </view>
+  
+  <!-- 统计卡片 -->
+  <view class="stats-grid">
+    <view class="stat-card primary">
+      <view class="stat-icon">
+        <icon type="file-text" size="24"></icon>
+      </view>
+      <view class="stat-info">
+        <text class="stat-value">24</text>
+        <text class="stat-label">安全须知总数</text>
+      </view>
+    </view>
+    
+    <view class="stat-card secondary">
+      <view class="stat-icon">
+        <icon type="success" size="24"></icon>
+      </view>
+      <view class="stat-info">
+        <text class="stat-value">18</text>
+        <text class="stat-label">已确认报告</text>
+      </view>
+    </view>
+    
+    <view class="stat-card warning">
+      <view class="stat-icon">
+        <icon type="warn" size="24"></icon>
+      </view>
+      <view class="stat-info">
+        <text class="stat-value">12</text>
+        <text class="stat-label">待处理通知</text>
+      </view>
+    </view>
+    
+    <view class="stat-card success">
+      <view class="stat-icon">
+        <icon type="group" size="24"></icon>
+      </view>
+      <view class="stat-info" bindtap="navigateToMatchSP">
+        <text class="stat-value">46</text>
+        <text class="stat-label">安全须知匹配</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 安全须知管理 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">安全须知管理</text>
+      <button class="add-btn" bindtap="navigateToAddGuideline">
+        <icon type="add" size="16"></icon>
+        <text>添加</text>
+      </button>
+    </view>
+    
+    <view class="guideline-grid">
+      <!-- RI安全须知 -->
+      <view class="guideline-card" bindtap="navigateToGuidelineDetail" data-type="RI">
+        <view class="guideline-header ri">
+          <text class="guideline-type">RI 安全须知</text>
+          <text class="guideline-count">8条内容</text>
+        </view>
+        <view class="guideline-content">
+          <text class="guideline-desc">包含与 RI 相关的所有安全操作规范和注意事项，定期更新以确保符合最新安全标准。</text>
+          <view class="guideline-actions">
+            <button class="action-btn edit" bindtap="navigateToEditGuideline" data-type="RI">编辑</button>
+            <button class="action-btn view" bindtap="navigateToGuidelineDetail" data-type="RI">查看</button>
+          </view>
+        </view>
+      </view>
+      
+      <!-- RS安全须知 -->
+      <view class="guideline-card" bindtap="navigateToGuidelineDetail" data-type="RS">
+        <view class="guideline-header rs">
+          <text class="guideline-type">RS 安全须知</text>
+          <text class="guideline-count">6条内容</text>
+        </view>
+        <view class="guideline-content">
+          <text class="guideline-desc">包含与 RS 相关的所有安全操作规范和注意事项，定期更新以确保符合最新安全标准。</text>
+          <view class="guideline-actions">
+            <button class="action-btn edit" bindtap="navigateToEditGuideline" data-type="RS">编辑</button>
+            <button class="action-btn view" bindtap="navigateToGuidelineDetail" data-type="RS">查看</button>
+          </view>
+        </view>
+      </view>
+      
+      <!-- CS安全须知 -->
+      <view class="guideline-card" bindtap="navigateToGuidelineDetail" data-type="CS">
+        <view class="guideline-header cs">
+          <text class="guideline-type">CS 安全须知</text>
+          <text class="guideline-count">5条内容</text>
+        </view>
+        <view class="guideline-content">
+          <text class="guideline-desc">包含与 CS 相关的所有安全操作规范和注意事项，定期更新以确保符合最新安全标准。</text>
+          <view class="guideline-actions">
+            <button class="action-btn edit" bindtap="navigateToEditGuideline" data-type="CS">编辑</button>
+            <button class="action-btn view" bindtap="navigateToGuidelineDetail" data-type="CS">查看</button>
+          </view>
+        </view>
+      </view>
+      
+      <!-- SH18安全须知 -->
+      <view class="guideline-card" bindtap="navigateToGuidelineDetail" data-type="SH18">
+        <view class="guideline-header sh18">
+          <text class="guideline-type">SH18 安全须知</text>
+          <text class="guideline-count">5条内容</text>
+        </view>
+        <view class="guideline-content">
+          <text class="guideline-desc">包含与 SH18 相关的所有安全操作规范和注意事项，定期更新以确保符合最新安全标准。</text>
+          <view class="guideline-actions">
+            <button class="action-btn edit" bindtap="navigateToEditGuideline" data-type="SH18">编辑</button>
+            <button class="action-btn view" bindtap="navigateToGuidelineDetail" data-type="SH18">查看</button>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 安全报告 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">安全报告</text>
+      <button class="export-btn" bindtap="exportReport">
+        <icon type="download" size="16"></icon>
+        <text>导出</text>
+      </button>
+    </view>
+    
+    <view class="report-container">
+      <!-- 报告统计图表 -->
+      <view class="report-chart">
+        <canvas canvas-id="reportChart" class="chart-canvas"></canvas>
+      </view>
+      
+      <!-- 最近报告列表 -->
+      <view class="report-list">
+        <view class="report-item" wx:for="{{recentReports}}" wx:key="id" bindtap="viewReportDetail" data-id="{{item.id}}">
+          <view class="report-info">
+            <text class="report-title">{{item.title}}</text>
+            <text class="report-meta">{{item.type}} · {{item.date}}</text>
+          </view>
+          <view class="report-status {{item.status === '已确认' ? 'status-confirmed' : 'status-pending'}}">
+            <text>{{item.status}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</scroll-view>

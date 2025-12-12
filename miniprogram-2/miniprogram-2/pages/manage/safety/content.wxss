@@ -1,0 +1,837 @@
+/* 页面容器（模拟纸张效果） */
+.paper-container {
+  background-color: #f5f3e9; /* 米白色纸张底色 */
+  min-height: 100vh;
+  padding-bottom: 30px;
+  /* 纸张纹理（轻微噪点） */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' viewBox='0 0 4 4'%3E%3Cpath fill='%239C92AC' fill-opacity='0.05' d='M1 3h1v1H1V3zm2-2h1v1H3V1z'%3E%3C/path%3E%3C/svg%3E");
+}
+
+/* 导航栏（弱化设计，类似纸张顶部留白） */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 50px;
+  padding: 0 20px;
+  background-color: rgba(245, 243, 233, 0.9); /* 半透明白色，增强纸张感 */
+  border-bottom: 1px solid #e0d9c8;
+}
+
+.back-btn {
+  padding: 0;
+  background: none;
+  color: #6b5c45;
+}
+
+.nav-title {
+  font-size: 17px;
+  color: #5a4b36;
+  font-weight: 500;
+}
+
+.edit-btn {
+  padding: 5px 12px;
+  background-color: #8b7d6b;
+  color: white;
+  border-radius: 3px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* 加载状态（模拟纸质文档加载） */
+.loading {
+  padding: 50px 0;
+  text-align: center;
+}
+
+.paper-loading {
+  display: inline-block;
+  padding: 8px 16px;
+  background-color: rgba(255, 255, 255, 0.7);
+  border: 1px solid #e0d9c8;
+  border-radius: 4px;
+  color: #6b5c45;
+  font-size: 14px;
+}
+
+/* 错误提示 */
+.error {
+  margin: 20px;
+  padding: 15px;
+  background-color: rgba(248, 215, 218, 0.5);
+  border: 1px solid #e0c6cd;
+  border-radius: 4px;
+  color: #721c24;
+  text-align: center;
+}
+
+.error button {
+  margin-top: 10px;
+  background-color: #8b7d6b;
+  color: white;
+  padding: 5px 15px;
+  border-radius: 3px;
+  font-size: 14px;
+}
+
+/* 内容区域（模拟打印内容的区域） */
+.content, .edit-content {
+  max-width: 700px; /* 模拟A4纸宽度 */
+  margin: 20px auto;
+  padding: 40px 50px;
+  background-color: rgba(255, 255, 255, 0.85); /* 半透明白色，增强层次感 */
+  border: 1px solid #e0d9c8;
+  border-radius: 2px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05); /* 轻微阴影，模拟纸张厚度 */
+}
+
+/* 标题区域（类似纸质文档标题） */
+.title-section {
+  text-align: center;
+  margin-bottom: 40px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e0d9c8;
+}
+
+.main-title {
+  font-size: 22px;
+  font-weight: 600;
+  color: #3d3526;
+  line-height: 1.5;
+  margin-bottom: 15px;
+  display: inline-block;
+}
+
+/* 文档元信息（类似页眉） */
+.doc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px 25px;
+  font-size: 13px;
+  color: #6b5c45;
+}
+
+.meta-item {
+  display: inline-block;
+}
+
+/* 状态标签样式（模拟纸质标签） */
+.status-active {
+  color: #2d6a4f;
+  padding: 2px 8px;
+  background-color: rgba(167, 243, 208, 0.3);
+  border-radius: 12px;
+  font-size: 12px;
+}
+
+.status-draft {
+  color: #5c6370;
+  padding: 2px 8px;
+  background-color: rgba(209, 213, 219, 0.3);
+  border-radius: 12px;
+  font-size: 12px;
+}
+
+.status-inactive {
+  color: #9d4edd;
+  padding: 2px 8px;
+  background-color: rgba(221, 214, 254, 0.3);
+  border-radius: 12px;
+  font-size: 12px;
+}
+
+/* 章节样式（模拟纸质文档章节） */
+.section-header {
+  font-size: 16px;
+  font-weight: 500;
+  color: #3d3526;
+  margin: 30px 0 15px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid #e0d9c8;
+}
+
+/* 条款列表（模拟纸质条款编号） */
+.clauses-list {
+  padding-left: 10px;
+}
+
+.clause-item {
+  display: flex;
+  margin-bottom: 18px;
+  line-height: 1.8;
+  color: #3d3526;
+}
+
+.clause-number {
+  min-width: 24px;
+  height: 24px;
+  line-height: 24px;
+  text-align: center;
+  background-color: #f5f3e9;
+  border: 1px solid #e0d9c8;
+  border-radius: 50%;
+  font-size: 13px;
+  color: #6b5c45;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+.clause-content {
+  flex: 1;
+  font-size: 15px;
+  text-align: justify; /* 两端对齐，增强纸质文档感 */
+}
+
+/* 附件区域 */
+.attachments-list {
+  padding-left: 10px;
+}
+
+.attachment-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+  color: #3d3526;
+}
+
+.file-icon {
+  color: #6b5c45;
+  margin-right: 8px;
+}
+
+.file-name {
+  padding: 0;
+  background: none;
+  color: #2c3e50;
+  text-align: left;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* 编辑模式样式（保持纸质风格） */
+.edit-input {
+  width: 100%;
+  padding: 10px 12px;
+  background-color: rgba(255, 255, 255, 0.8);
+  border: 1px solid #d4cdbd;
+  border-radius: 3px;
+  margin-bottom: 15px;
+  font-size: 15px;
+  color: #3d3526;
+  line-height: 1.5;
+}
+
+.edit-input.title-input {
+  font-size: 20px;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 20px;
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px dashed #d4cdbd;
+}
+
+.edit-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e0d9c8;
+}
+
+.edit-meta-item {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+}
+
+.meta-label {
+  color: #6b5c45;
+  margin-right: 8px;
+  white-space: nowrap;
+}
+
+.edit-input.small {
+  width: auto;
+  flex: 1;
+  min-width: 120px;
+  margin-bottom: 0;
+  font-size: 14px;
+}
+
+.picker-view {
+  padding: 8px 10px;
+  background-color: rgba(255, 255, 255, 0.8);
+  border: 1px solid #d4cdbd;
+  border-radius: 3px;
+  font-size: 14px;
+  color: #3d3526;
+}
+
+/* 编辑模式条款 */
+.edit-clauses {
+  position: relative;
+}
+
+.edit-clause-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 18px;
+}
+
+.clause-input {
+  flex: 1;
+  min-height: 60px;
+  padding: 10px 12px;
+  background-color: rgba(255, 255, 255, 0.8);
+  border: 1px solid #d4cdbd;
+  border-radius: 3px;
+  font-size: 15px;
+  line-height: 1.8;
+  text-align: justify;
+}
+
+.del-btn {
+  width: 24px;
+  height: 24px;
+  line-height: 24px;
+  padding: 0;
+  margin-left: 10px;
+  margin-top: 5px;
+  background-color: #d4cdbd;
+  color: #8b7d6b;
+  border-radius: 50%;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.add-clause-btn {
+  width: 100%;
+  padding: 8px 0;
+  margin-top: 10px;
+  background-color: #f5f3e9;
+  color: #6b5c45;
+  border: 1px dashed #d4cdbd;
+  border-radius: 3px;
+  font-size: 14px;
+}
+
+.existing-file {
+  font-size: 14px;
+  color: #3d3526;
+}
+
+.upload-btn {
+  width: 100%;
+  padding: 8px 0;
+  margin: 15px 0 30px;
+  background-color: #f5f3e9;
+  color: #6b5c45;
+  border: 1px dashed #d4cdbd;
+  border-radius: 3px;
+  font-size: 14px;
+}
+
+/* 编辑操作按钮（模拟纸质文档的签署区域） */
+.edit-actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid #e0d9c8;
+}
+
+.cancel-btn {
+  flex: 1;
+  padding: 10px 0;
+  background-color: #f5f3e9;
+  color: #6b5c45;
+  border: 1px solid #d4cdbd;
+  border-radius: 3px;
+  font-size: 14px;
+}
+
+.save-btn {
+  flex: 1;
+  padding: 10px 0;
+  background-color: #8b7d6b;
+  color: white;
+  border-radius: 3px;
+  font-size: 14px;
+}
+
+/* 适配不同屏幕尺寸 */
+@media (max-width: 768px) {
+  .content, .edit-content {
+    padding: 25px 15px;
+    margin: 10px;
+  }
+  
+  .doc-meta {
+    gap: 10px 15px;
+  }
+  
+  .clause-content {
+    font-size: 14px;
+  }
+}
+    /* 页面容器样式 */
+.paper-container {
+  min-height: 100vh;
+  background-color: #f7f8fa;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+/* 导航栏样式 */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 48px;
+  padding: 0 16px;
+  background-color: #2c6ecb;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.back-btn {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: transparent;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.back-btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.nav-title {
+  font-size: 18px;
+  font-weight: 500;
+  flex: 1;
+  text-align: center;
+}
+
+.edit-btn {
+  padding: 6px 14px;
+  background-color: #ffffff;
+  color: #2c6ecb;
+  font-size: 14px;
+  border-radius: 20px;
+  line-height: 1.4;
+}
+
+/* 加载状态样式 */
+.loading {
+  padding: 40px 0;
+  text-align: center;
+}
+
+.paper-loading {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  color: #666666;
+  font-size: 14px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* 错误提示样式 */
+.error {
+  margin: 16px;
+  padding: 16px;
+  background-color: #fff1f0;
+  border-radius: 8px;
+  color: #e53e3e;
+  text-align: center;
+  border: 1px solid #ffe3e0;
+}
+
+.error button {
+  margin-top: 12px;
+  padding: 6px 16px;
+  background-color: #2c6ecb;
+  color: #ffffff;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+/* 内容区域通用样式 */
+.content, .edit-content {
+  background-color: #ffffff;
+  margin: 16px;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
+/* 标题区域样式 */
+.title-section {
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.main-title {
+  display: block;
+  font-size: 20px;
+  font-weight: 600;
+  color: #1a1a1a;
+  text-align: center;
+  margin-bottom: 16px;
+  line-height: 1.4;
+}
+
+/* 元信息样式 */
+.doc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 16px;
+  font-size: 13px;
+  color: #666666;
+}
+
+.meta-item {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* 状态标签样式 */
+.status-active {
+  color: #00b42a;
+  background-color: #f6ffed;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  margin-left: 4px;
+}
+
+.status-draft {
+  color: #86909c;
+  background-color: #f2f3f5;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  margin-left: 4px;
+}
+
+.status-inactive {
+  color: #ff7d00;
+  background-color: #fff7e6;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  margin-left: 4px;
+}
+
+/* 章节标题样式 */
+.section-header {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin: 24px 0 16px;
+  padding-left: 8px;
+  border-left: 3px solid #2c6ecb;
+}
+
+/* 条款列表样式 */
+.clauses-list {
+  padding-left: 4px;
+}
+
+.clause-item {
+  display: flex;
+  margin-bottom: 18px;
+  line-height: 1.6;
+  color: #333333;
+}
+
+.clause-number {
+  min-width: 24px;
+  height: 24px;
+  line-height: 24px;
+  text-align: center;
+  background-color: #e8f3ff;
+  color: #2c6ecb;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 500;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+.clause-content {
+  flex: 1;
+  font-size: 15px;
+  word-break: break-word;
+}
+
+/* 附件区域样式 */
+.attachments-section {
+  margin-top: 16px;
+}
+
+.attachments-list {
+  padding-left: 4px;
+}
+
+.attachment-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.attachment-item:last-child {
+  border-bottom: none;
+}
+
+.file-icon {
+  color: #2c6ecb;
+  margin-right: 10px;
+}
+
+.file-name {
+  padding: 0;
+  background: none;
+  color: #2c6ecb;
+  text-align: left;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* 编辑模式样式 */
+.edit-input {
+  width: 100%;
+  padding: 12px;
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  font-size: 15px;
+  color: #1a1a1a;
+  line-height: 1.5;
+}
+
+.edit-input:focus {
+  border-color: #2c6ecb;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(44, 110, 203, 0.2);
+}
+
+.edit-input.title-input {
+  font-size: 20px;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 20px;
+  border-bottom: 1px dashed #e0e0e0;
+  border-radius: 0;
+  padding: 8px 0;
+}
+
+.edit-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.edit-meta-item {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  flex: 1;
+  min-width: 140px;
+}
+
+.meta-label {
+  color: #666666;
+  margin-right: 8px;
+  white-space: nowrap;
+}
+
+.edit-input.small {
+  flex: 1;
+  min-width: 0;
+  margin-bottom: 0;
+  font-size: 14px;
+  padding: 8px 10px;
+}
+
+.picker-view {
+  padding: 8px 10px;
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #1a1a1a;
+  flex: 1;
+}
+
+/* 编辑模式条款样式 */
+.edit-clauses {
+  position: relative;
+}
+
+.edit-clause-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.edit-clause-item:last-child {
+  border-bottom: none;
+}
+
+.clause-input {
+  flex: 1;
+  min-height: 80px;
+  padding: 12px;
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.clause-input:focus {
+  border-color: #2c6ecb;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(44, 110, 203, 0.2);
+}
+
+.del-btn {
+  width: 28px;
+  height: 28px;
+  line-height: 28px;
+  padding: 0;
+  margin-left: 10px;
+  margin-top: 5px;
+  background-color: #fff1f0;
+  color: #e53e3e;
+  border-radius: 50%;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.del-btn:hover {
+  background-color: #ffe3e0;
+}
+
+.add-clause-btn {
+  width: 100%;
+  padding: 12px 0;
+  margin-top: 8px;
+  background-color: #f0f7ff;
+  color: #2c6ecb;
+  border: 1px dashed #99c1ff;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.add-clause-btn:hover {
+  background-color: #e6f0ff;
+}
+
+.existing-file {
+  font-size: 14px;
+  color: #333333;
+}
+
+.upload-btn {
+  width: 100%;
+  padding: 12px 0;
+  margin: 16px 0 24px;
+  background-color: #f0f7ff;
+  color: #2c6ecb;
+  border: 1px dashed #99c1ff;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.upload-btn:hover {
+  background-color: #e6f0ff;
+}
+
+/* 编辑操作按钮样式 */
+.edit-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.cancel-btn {
+  flex: 1;
+  padding: 12px 0;
+  background-color: #f5f5f5;
+  color: #666666;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.cancel-btn:hover {
+  background-color: #eeeeee;
+}
+
+.save-btn {
+  flex: 1;
+  padding: 12px 0;
+  background-color: #2c6ecb;
+  color: #ffffff;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.save-btn:hover {
+  background-color: #2459b3;
+}
+
+/* 适配小屏设备 */
+@media (max-width: 375px) {
+  .content, .edit-content {
+    padding: 16px;
+    margin: 10px;
+  }
+  
+  .main-title {
+    font-size: 18px;
+  }
+  
+  .doc-meta {
+    gap: 8px 12px;
+  }
+  
+  .clause-content {
+    font-size: 14px;
+  }
+  
+  .edit-actions {
+    flex-direction: column;
+  }
+}

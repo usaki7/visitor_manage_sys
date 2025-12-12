@@ -1,0 +1,197 @@
+<view class="edit-container">
+  <!-- 顶部导航 -->
+  <view class="nav-bar bg-white shadow-sm">
+    <view class="nav-left" bindtap="navigateBack">
+      <icon type="arrowleft" size="32" color="#333"></icon>
+    </view>
+    <view class="nav-title text-lg font-bold">编辑分包商信息</view>
+    <view class="nav-right" bindtap="saveChanges">
+      <text class="text-primary font-medium">保存</text>
+    </view>
+  </view>
+
+  <!-- 表单卡片 -->
+  <view class="form-card bg-white rounded-xl shadow-md mx-4 mt-6 overflow-hidden">
+    <!-- 头像上传区域 -->
+    <view class="avatar-section flex flex-col items-center py-8 border-b border-gray-100" bindtap="showAvatarModal">
+      <view class="avatar-wrapper relative">
+        <image 
+          class="avatar w-32 h-32 rounded-full object-cover border-4 border-white shadow-md" 
+          src="{{formData.avatar || '/images/default-avatar.png'}}"
+          mode="aspectFill"
+        ></image>
+        <!-- 编辑图标 -->
+        <view class="absolute bottom-0 right-0 w-10 h-10 bg-primary rounded-full flex items-center justify-center shadow-lg">
+          <icon type="camera" size="18" class="text-white"></icon>
+        </view>
+      </view>
+      <text class="mt-4 text-gray-600 text-sm">点击更换头像</text>
+    </view>
+
+    <!-- 表单内容 -->
+    <view class="form-content p-6">
+      <!-- 用户名 -->
+      <view class="form-group mb-5">
+        <label class="block text-gray-700 text-sm font-medium mb-2">
+          <text class="text-red-500 mr-1">*</text>用户名
+        </label>
+        <input 
+          class="form-input"
+          name="username"
+          value="{{formData.username}}"
+          placeholder="请输入用户名"
+          bindinput="handleInput"
+          data-field="username"
+          maxlength="20"
+        ></input>
+      </view>
+
+      <!-- 手机号 -->
+      <view class="form-group mb-5">
+        <label class="block text-gray-700 text-sm font-medium mb-2">手机号</label>
+        <input 
+          class="form-input"
+          name="phone"
+          value="{{formData.phone}}"
+          placeholder="请输入手机号（选填）"
+          bindinput="handleInput"
+          data-field="phone"
+          type="number"
+          maxlength="11"
+        ></input>
+      </view>
+
+      <!-- 邮箱 -->
+      <view class="form-group mb-5">
+        <label class="block text-gray-700 text-sm font-medium mb-2">邮箱</label>
+        <input 
+          class="form-input"
+          name="email"
+          value="{{formData.email}}"
+          placeholder="请输入邮箱（选填）"
+          bindinput="handleInput"
+          data-field="email"
+          type="text"
+        ></input>
+      </view>
+
+      <!-- 角色选择 -->
+      <view class="form-group mb-5">
+        <label class="block text-gray-700 text-sm font-medium mb-3">
+          <text class="text-red-500 mr-1">*</text>角色
+        </label>
+        <view class="flex gap-4">
+          <view class="flex-1">
+            <radio-group bindchange="setRole">
+              <label class="flex items-center">
+                <radio value="3" checked="{{formData.role === 3}}" color="#007AFF" />
+                <text class="ml-2">负责人</text>
+              </label>
+            </radio-group>
+          </view>
+          <view class="flex-1">
+            <radio-group bindchange="setRole">
+              <label class="flex items-center">
+                <radio value="4" checked="{{formData.role === 4}}" color="#007AFF" />
+                <text class="ml-2">员工</text>
+              </label>
+            </radio-group>
+          </view>
+        </view>
+      </view>
+
+      <!-- 所属公司 -->
+      <view class="form-group mb-5">
+        <label class="block text-gray-700 text-sm font-medium mb-2">所属公司</label>
+        <view class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-50 text-gray-600">
+          {{formData.company && formData.company.company_name ? formData.company.company_name : '未分配'}}
+        </view>
+      </view>
+
+      <!-- 重置密码按钮 -->
+      <view class="form-group">
+        <button 
+          class="danger-btn"
+          bindtap="resetPassword"
+        >
+          <icon type="warn" size="24" color="#ef4444" class="mr-2"></icon>
+          <text>重置用户密码</text>
+        </button>
+        <text class="text-red-500 text-xs mt-2 block">注意：默认密码为 123456，用户下次登录时需修改</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="fixed bottom-6 left-0 right-0 px-4">
+    <button 
+      class="primary-btn"
+      bindtap="saveChanges"
+      disabled="{{isLoading}}"
+    >
+      {{isLoading ? '保存中...' : '保存修改'}}
+    </button>
+  </view>
+
+  <!-- 确认对话框（重置密码） -->
+  <view class="modal-mask" wx:if="{{showConfirm}}" bindtap="hideLogoutConfirm">
+    <view class="modal-container" bindtap="stopPropagation">
+      <view class="modal-title">确认重置</view>
+      <view class="modal-content">确定要将密码重置为默认值（123456）吗？</view>
+      <view class="modal-buttons">
+        <view class="modal-btn modal-cancel" bindtap="hideConfirm">取消</view>
+        <view class="modal-btn modal-confirm" bindtap="confirmReset">确认重置</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 头像选择弹窗 -->
+  <view class="avatar-modal-mask" wx:if="{{showAvatarModal}}" bindtap="hideAvatarModal">
+    <view class="avatar-modal-container" bindtap="stopPropagation">
+      <view class="avatar-modal-title">选择头像</view>
+      
+      <view class="avatar-modal-content">
+        <view class="avatar-grid">
+          <block wx:for="{{defaultAvatars}}" wx:key="index">
+            <view 
+              class="avatar-grid-item {{formData.avatar === item ? 'selected' : ''}}" 
+              bindtap="selectAvatar" 
+              data-index="{{index}}"
+            >
+              <image 
+                class="avatar-grid-image" 
+                src="{{item}}" 
+                mode="aspectFill"
+              ></image>
+            </view>
+          </block>
+        </view>
+      </view>
+      
+      <view class="avatar-modal-buttons">
+        <view class="avatar-modal-btn avatar-modal-cancel" bindtap="hideAvatarModal">取消</view>
+        <view class="avatar-modal-btn avatar-modal-confirm" bindtap="confirmAvatarSelect">确认</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载提示 -->
+  <view class="loading-mask" wx:if="{{isLoading}}">
+    <view class="loading-container">
+      <view class="loading-icon"></view>
+      <view class="loading-text">处理中...</view>
+    </view>
+  </view>
+
+  <!-- 成功提示 -->
+  <view class="success-tip" wx:if="{{showSuccess}}">
+    <icon type="success" size="24" class="mr-2"></icon>
+    <text>{{successMsg}}</text>
+  </view>
+
+  <!-- 错误提示 -->
+  <view class="error-tip" wx:if="{{errorMsg}}">
+    <icon type="warn" size="24" class="mr-2"></icon>
+    <text>{{errorMsg}}</text>
+  </view>
+</view>

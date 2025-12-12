@@ -1,0 +1,107 @@
+<view class="container">
+    <!-- 顶部装饰条（与注册页呼应） -->
+    <view class="top-bar"></view>
+
+    <view class="logo-container" >
+        <image class="logo" src="/images/logo.png" mode="aspectFit" />
+        <text class="app-name">项目管理助手</text>
+        <text class="page-desc">账号登录</text>
+    </view>
+
+    <!-- 卡片式表单容器 -->
+    <view class="form-card">
+        <!-- 用户名输入 -->
+        <view class="input-group {{usernameFocus ? 'focused' : ''}}">
+            <view class="input-icon">
+                <text class="iconfont icon-user"></text>
+            </view>
+            <input 
+                name="username" 
+                type="text" 
+                placeholder="请输入用户名" 
+                bindinput="onUsername"
+                bindfocus="onUsernameFocus"
+                bindblur="onUsernameBlur"
+                value="{{username}}"
+                maxlength="20"
+            />
+        </view>
+
+        <!-- 密码输入 -->
+        <view class="input-group {{passwordFocus ? 'focused' : ''}}">
+            <view class="input-icon">
+                <text class="iconfont icon-lock"></text>
+            </view>
+            <input 
+                name="password" 
+                type="{{showPassword ? 'text' : 'password'}}" 
+                placeholder="请输入密码" 
+                bindinput="onPassword"
+                bindfocus="onPasswordFocus"
+                bindblur="onPasswordBlur"
+                value="{{password}}"
+                maxlength="20"
+            />
+            <text 
+                class="toggle-btn" 
+                bindtap="togglePassword"
+            >
+                {{showPassword ? '隐藏' : '显示'}}
+            </text>
+        </view>
+
+        <!-- 表单操作区 -->
+        <view class="form-actions">
+            <checkbox-group bindchange="onRememberChange">
+                <checkbox 
+                    value="remember" 
+                    checked="{{rememberMe}}" 
+                    color="#07c160"
+                />
+                <text>记住密码</text>
+            </checkbox-group>
+            <navigator class="forgot-link">
+                忘记密码?
+            </navigator>
+        </view>
+
+        <!-- 登录按钮 -->
+        <button 
+            class="login-btn" 
+            bindtap="onLogin"
+            disabled="{{!isFormValid}}"
+            hover-class="btn-hover"
+        >
+            登录
+        </button>
+
+        <!-- 注册入口（新增） -->
+        <navigator 
+            url="/pages/register/register" 
+            class="register-link"
+        >
+            <text class="iconfont icon-register"></text>
+            <text>用户注册</text>
+        </navigator>
+    </view>
+
+    <!-- 第三方登录 -->
+    <view class="third-party">
+        <view class="divider">
+            <view class="line"></view>
+            <text>其他登录方式</text>
+            <view class="line"></view>
+        </view>
+        
+        <view class="third-party-login">
+            <button class="wx-login-btn" bindtap="onWechatLogin" hover-class="wx-btn-hover">
+                <text class="iconfont icon-weixin"></text>
+                <text>微信快捷登录</text>
+            </button>
+        </view>
+    </view>
+
+    <view class="copyright">
+        <text>© 2025 项目管理助手 版权所有</text>
+    </view>
+</view>

@@ -1,0 +1,76 @@
+/* 沉底式tabbar容器 */
+.ctb-wrap {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 998;
+  background-color: #fff;
+  box-shadow: 0 -1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* 菜单项容器 */
+.ctb-content {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+  padding: 8px 0;
+}
+
+/* 单个菜单项 */
+.ctb-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+}
+
+/* 图标容器（核心：阴影表示选中） */
+.icon-wrapper {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px; /* 圆角增强阴影效果 */
+  transition: all 0.3s ease; /* 平滑过渡 */
+}
+
+/* 选中状态：阴影效果 + 背景色 */
+.icon-wrapper.active {
+  background-color: #d7dae0; /* 轻微背景色变化 */
+  box-shadow: 0 4px 12px rgba(64, 150, 255, 0.2); /* 蓝色阴影突出选中 */
+}
+
+/* 图标样式 */
+.icon {
+  width: 28px;
+  height: 28px;
+  transition: all 0.3s ease;
+}
+
+/* 选中时图标微调（可选） */
+.icon-wrapper.active .icon {
+  transform: scale(1.2); /* 轻微放大增强选中感 */
+}
+
+/* 文字样式 */
+.text {
+  font-size: 12px;
+  margin-top: 2px;
+  color: #8c8c8c;
+  transition: all 0.3s ease;
+}
+
+/* 选中状态文字 */
+.text.active {
+  color: #4096ff; /* 主题色强调 */
+  font-weight: 500;
+}
+
+/* 底部安全区 */
+.safe-area-inner {
+  height: env(safe-area-inset-bottom);
+  background-color: #fff;
+}

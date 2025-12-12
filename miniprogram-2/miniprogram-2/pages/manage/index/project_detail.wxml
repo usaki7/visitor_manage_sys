@@ -1,0 +1,172 @@
+<view class="project-detail-container">
+  <!-- 顶部导航栏 -->
+  <view class="navbar">
+    <view class="nav-left" bindtap="navigateBack">
+      <icon type="arrowleft" size="32" color="#fff"></icon>
+    </view>
+    <view class="nav-title">项目详情</view>
+    <view class="nav-right"></view>
+  </view>
+
+  <!-- 项目状态标签 -->
+  <view class="status-badge {{statusClass}}">
+    <text>{{projectStatus}}</text>
+  </view>
+
+  <!-- 项目基本信息卡片 -->
+  <view class="info-card">
+    <view class="card-header">
+      <view class="project-name">{{projectInfo.name}}</view>
+      <view class="project-code">项目编号: {{projectInfo.code}}</view>
+    </view>
+
+    <view class="info-grid">
+      <!-- 第一列信息 -->
+      <view class="info-column">
+        <view class="info-item">
+          <view class="item-label">分包商名称</view>
+          <view class="item-value">{{projectInfo.subcontractorName}}</view>
+        </view>
+        <view class="info-item">
+          <view class="item-label">负责人</view>
+          <view class="item-value">{{projectInfo.leader}}</view>
+        </view>
+        <view class="info-item">
+          <view class="item-label">联系电话</view>
+          <view class="item-value">{{projectInfo.phone}}</view>
+        </view>
+        <view class="info-item">
+          <view class="item-label">签到位置</view>
+          <view class="item-value">{{projectInfo.location}}</view>
+        </view>
+      </view>
+
+      <!-- 第二列信息 -->
+      <view class="info-column">
+        <view class="info-item">
+          <view class="item-label">项目起始日期</view>
+          <view class="item-value">{{projectInfo.startDate}}</view>
+        </view>
+        <view class="info-item">
+          <view class="item-label">项目创建日期</view>
+          <view class="item-value">{{projectInfo.createDate}}</view>
+        </view>
+        <view class="info-item">
+          <view class="item-label">预计结束日期</view>
+          <view class="item-value">{{projectInfo.endDate}}</view>
+        </view>
+        <view class="info-item">
+          <view class="item-label">项目进度</view>
+          <view class="item-value">
+            <view class="progress-bar">
+              <view class="progress-fill" style="width: {{projectProgress}}"></view>
+            </view>
+            <view class="progress-text">{{projectProgress}}%</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能按钮区域 -->
+  <view class="function-section">
+    <view class="section-title">项目管理</view>
+
+    <view class="button-grid">
+      <!-- 第一行按钮 -->
+      <view class="function-btn" bindtap="managePersonnel">
+        <view class="btn-icon">
+          <image src="/images/icons/personnel_management.png" mode="aspectFit" class="custom-icon"></image>
+        </view>
+        <view class="btn-text">人员管理</view>
+      </view>
+
+      <view class="function-btn" bindtap="checkAttendance">
+        <view class="btn-icon">
+          <image src="/images/icons/attendance_record.png" mode="aspectFit" class="custom-icon"></image>
+        </view>
+        <view class="btn-text">考勤记录</view>
+      </view>
+
+      <view class="function-btn" bindtap="identifyHazards">
+        <view class="btn-icon danger">
+          <image src="/images/icons/hazard_identification.png" mode="aspectFit" class="custom-icon"></image>
+        </view>
+        <view class="btn-text">危险源识别</view>
+      </view>
+
+      <view class="function-btn" bindtap="safetyInspection">
+        <view class="btn-icon">
+          <image src="/images/icons/safety_check.png" mode="aspectFit" class="custom-icon"></image>
+        </view>
+        <view class="btn-text">每日安全检查</view>
+      </view>
+
+      <!-- 第二行按钮 -->
+      <view class="function-btn" bindtap="editProject">
+        <view class="btn-icon">
+          <image src="/images/icons/edit_project.png" mode="aspectFit" class="custom-icon"></image>
+        </view>
+        <view class="btn-text">修改项目信息</view>
+      </view>
+
+      <view class="function-btn warning" bindtap="terminateProject">
+        <view class="btn-icon">
+          <image src="/images/icons/terminate_project.png" mode="aspectFit" class="custom-icon"></image>
+        </view>
+        <view class="btn-text">项目终止</view>
+      </view>
+
+      <view class="function-btn" bindtap="satisfactionSurvey">
+        <view class="btn-icon">
+          <image src="/images/icons/satisfaction_survey.png" mode="aspectFit" class="custom-icon"></image>
+        </view>
+        <view class="btn-text">满意度调查</view>
+      </view>
+
+      <view class="function-btn" bindtap="exportData">
+        <view class="btn-icon">
+          <image src="/images/icons/data_export.png" mode="aspectFit" class="custom-icon"></image>
+        </view>
+        <view class="btn-text">数据导出</view>
+      </view>
+    </view>
+
+    <!-- 删除项目按钮 -->
+    <view class="delete-btn" bindtap="showDeleteConfirm">
+      <text>删除项目</text>
+    </view>
+  </view>
+
+  <!-- 删除确认弹窗 -->
+  <view class="modal-mask" wx:if="{{showDeleteModal}}" bindtap="hideDeleteModal">
+    <view class="modal-container" bindtap="stopPropagation">
+      <view class="modal-icon">
+        <!-- 替换为自定义图片 -->
+        <image src="/images/icons/modal_warn.png" mode="aspectFit" style="width: 60rpx; height: 60rpx;"></image>
+      </view>
+      <view class="modal-title">确认删除</view>
+      <view class="modal-content">
+        此操作将永久删除该项目，删除后数据无法恢复，是否继续？
+      </view>
+      <view class="modal-buttons">
+        <button class="modal-btn cancel" bindtap="hideDeleteModal">取消</button>
+        <button class="modal-btn confirm" bindtap="deleteProject">确认删除</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 项目终止确认弹窗 -->
+  <view class="modal-mask" wx:if="{{showTerminateModal}}" bindtap="hideTerminateModal">
+    <view class="modal-container" bindtap="stopPropagation">
+      <view class="modal-title">确认终止</view>
+      <view class="modal-content">
+        确定要终止当前项目吗？终止后将无法恢复正常状态。
+      </view>
+      <view class="modal-buttons">
+        <button class="modal-btn cancel" bindtap="hideTerminateModal">取消</button>
+        <button class="modal-btn confirm warning" bindtap="confirmTerminate">确认终止</button>
+      </view>
+    </view>
+  </view>
+</view>

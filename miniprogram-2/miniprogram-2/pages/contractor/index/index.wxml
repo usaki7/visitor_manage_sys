@@ -1,0 +1,76 @@
+<!-- 自定义导航栏（固定高度，无需动态计算） -->
+<view class="nav-bar">
+  <view class="nav-content">
+    <text class="nav-title"> Contractor</text>
+    <view class="user-avatar" bindtap="goProfile">
+      <image src="{{userAvatar}}" mode="cover" class="avatar-img"></image>
+    </view>
+  </view>
+</view>
+
+<!-- 内容区（通过CSS设置顶部间距，与导航栏高度匹配） -->
+<scroll-view scroll-y class="page">
+  <!-- 欢迎区域 -->
+  <view class="welcome-section">
+    <view class="welcome-text">
+      <text class="greeting">您好，{{userName}}</text>
+      <text class="subtitle">今日可处理 {{todoCount}} 项任务</text>
+    </view>
+    <view class="date-display">{{currentDate}}</view>
+  </view>
+
+  <!-- 今日待办（玻璃态卡片） -->
+  <view class="card todo-card glass-effect">
+    <view class="card-header">
+      <text class="card-title">今日待办</text>
+      <text class="see-all" bindtap="seeAllTodos">查看全部</text>
+    </view>
+    <block wx:for="{{todoList}}" wx:key="id">
+      <view class="todo-item" bindtap="goTodo" data-id="{{item.id}}">
+        <view class="todo-icon" style="background-color: {{item.color}}">
+          <image src="{{item.icon}}" mode="aspectFit" class="item-icon"></image>
+        </view>
+        <text class="todo-text">{{item.name}}</text>
+        <view class="badge" wx:if="{{item.count > 0}}">{{item.count}}</view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 功能宫格（带微动效） -->
+  <view class="grid-section">
+    <view class="section-title">功能中心</view>
+    <view class="grid card">
+      <block wx:for="{{gridList}}" wx:key="path">
+        <view class="grid-item" bindtap="onGridTap" data-path="{{item.path}}">
+          <view class="icon-wrapper">
+            <image src="{{item.icon}}" mode="aspectFill" class="grid-icon"></image>
+          </view>
+          <text class="grid-text">{{item.name}}</text>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 公告（滚动动效） -->
+  <view class="notice-section">
+    <view class="section-title">最新公告</view>
+    <view class="notice-wrapper card glass-effect">
+      <view class="notice-label">公告</view>
+      <swiper autoplay circular class="notice-swiper" interval="4800">
+        <block wx:for="{{notices}}" wx:key="id">
+          <swiper-item bindtap="goNotice" data-id="{{item.id}}">
+            <view class="notice-item">
+              <text>{{item.content}}</text>
+              <text class="notice-time">{{item.time}}</text>
+            </view>
+          </swiper-item>
+        </block>
+      </swiper>
+    </view>
+  </view>
+
+  <!-- 底部留白 -->
+  <view class="bottom-space"></view>
+</scroll-view>
+
+<contractor-tab-bar selected="{{0}}" />

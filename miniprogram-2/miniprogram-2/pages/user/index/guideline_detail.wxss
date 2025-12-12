@@ -1,0 +1,250 @@
+/* 全局基础样式 */
+page {
+  background-color: #f8f9fa;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 顶部导航栏 */
+.nav-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 48px;
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  z-index: 99;
+}
+.nav-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+  padding: 0 16px;
+}
+.nav-back {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background-color 0.2s;
+}
+.nav-back:active {
+  background-color: #f0f0f0;
+}
+.back-icon {
+  width: 20px;
+  height: 20px;
+  color: #333;
+}
+.nav-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333333;
+}
+.nav-placeholder {
+  width: 36px;
+}
+
+/* 内容滚动区 */
+.content-scroll {
+  position: fixed;
+  top: 48px;
+  left: 0;
+  right: 0;
+  bottom: 88px; /* 预留底部按钮空间 */
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #e0e0e0 #f5f5f5;
+}
+.content-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.content-scroll::-webkit-scrollbar-track {
+  background-color: #f5f5f5;
+}
+.content-scroll::-webkit-scrollbar-thumb {
+  background-color: #e0e0e0;
+  border-radius: 2px;
+}
+
+.content-wrapper {
+  padding: 24px 16px;
+}
+
+/* 须知标题 */
+.detail-title {
+  font-size: 22px;
+  font-weight: 600;
+  color: #2d3748;
+  line-height: 1.4;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+/* 信息标签组 */
+.info-tag-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.info-tag {
+  font-size: 14px;
+  color: #666666;
+  background-color: #f5f6f7;
+  padding: 6px 14px;
+  border-radius: 20px;
+}
+.status-tag {
+  font-size: 14px;
+  color: #1890ff;
+  background-color: #e6f7ff;
+  padding: 6px 14px;
+  border-radius: 20px;
+  margin-left: auto;
+}
+
+/* 创建时间 */
+.create-time {
+  font-size: 13px;
+  color: #999999;
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.create-time::before {
+  content: "📅";
+  font-size: 16px;
+}
+
+/* 章节标题 */
+.section-heading {
+  font-size: 16px;
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 16px;
+  display: block;
+  padding-left: 8px;
+  border-left: 3px solid #1890ff;
+}
+
+/* 条款内容区 */
+.clause-section {
+  margin-bottom: 32px;
+}
+.clause-content {
+  font-size: 15px;
+  color: #333333;
+  line-height: 1.8;
+  white-space: pre-line;
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* 附件区域 */
+.attachment-section {
+  margin-bottom: 20px;
+}
+.attachment-list {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+.attachment-item {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  background-color: #fafafa;
+  transition: background-color 0.2s;
+}
+.attachment-item:last-child {
+  margin-bottom: 0;
+}
+.attachment-item:active {
+  background-color: #f0f7ff;
+}
+.file-icon {
+  width: 28px;
+  height: 28px;
+  margin-right: 12px;
+}
+.file-info {
+  flex: 1;
+}
+.file-name {
+  font-size: 14px;
+  color: #333333;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+  margin-bottom: 4px;
+}
+.file-size {
+  font-size: 12px;
+  color: #999999;
+}
+.download-icon {
+  width: 20px;
+  height: 20px;
+  color: #1890ff;
+}
+
+/* 底部确认按钮 */
+.confirm-btn {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 88rpx;
+  line-height: 88rpx;
+  background-color: #1890ff;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 500;
+  border-radius: 0;
+  margin: 0;
+  box-shadow: 0 -2px 10px rgba(24, 144, 255, 0.15);
+  transition: background-color 0.2s;
+}
+.confirm-btn:active {
+  background-color: #0e7ae6;
+}
+.confirm-btn[loading] {
+  background-color: #1890ff;
+}
+
+/* 已读提示 */
+.read-tip {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 88rpx;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+  box-shadow: 0 -1px 3px rgba(0, 0, 0, 0.05);
+}
+.read-icon {
+  width: 24rpx;
+  height: 24rpx;
+  color: #52c41a;
+}
+.read-text {
+  font-size: 15px;
+  color: #666666;
+}

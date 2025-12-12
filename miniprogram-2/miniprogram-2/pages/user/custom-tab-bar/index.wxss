@@ -1,0 +1,67 @@
+/* 1. 外层容器：固定底部+遮挡上层内容 */
+.ctb-wrap {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 99; /* 低于弹窗z-index，不遮挡须知确认 */
+}
+
+/* 2. 菜单项容器：沉底+白色背景+顶部阴影 */
+.ctb-content {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  height: 100rpx; /* 与管理员TabBar高度一致 */
+  background-color: #FFFFFF;
+  box-shadow: 0 -2rpx 10rpx rgba(0, 0, 0, 0.03); /* 淡阴影，复用管理员风格 */
+  padding-bottom: 10rpx;
+}
+
+/* 3. 单个菜单项：上下布局 */
+.ctb-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 25%; /* 4个菜单项，均分宽度 */
+}
+
+/* 4. 图标容器：选中时加阴影+淡蓝背景 */
+.icon-wrapper {
+  width: 56rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%; /* 圆形容器，复用管理员样式 */
+  margin-bottom: 8rpx;
+}
+/* 选中状态：淡蓝背景+外圈阴影 */
+.icon-wrapper.active {
+  background-color: #E8F0FF; /* 主色淡版，与首页风格统一 */
+  box-shadow: 0 4rpx 12rpx rgba(64, 128, 255, 0.2); /* 主色阴影，突出选中 */
+}
+
+/* 5. 图标大小：固定尺寸，避免变形 */
+.icon {
+  width: 32rpx;
+  height: 32rpx;
+}
+
+/* 6. 文字样式：选中变色，字号与管理员一致 */
+.text {
+  font-size: 20rpx; /* 与管理员TabBar文字大小统一 */
+  color: #999999; /* 默认灰色 */
+}
+/* 选中状态：主色#4080FF，与普通用户界面主色统一 */
+.text.active {
+  color: #4080FF;
+  font-weight: 500; /* 选中加粗，增强识别 */
+}
+
+/* 7. 底部安全区：适配全面屏（关键！） */
+.safe-area-inner {
+  height: env(safe-area-inset-bottom); /* 自动适配不同手机安全区高度 */
+  background-color: #FFFFFF; /* 同TabBar背景，避免漏白 */
+}

@@ -1,0 +1,49 @@
+<!-- 签到历史：简约列表 -->
+<view class="history-container">
+  <!-- 顶部导航：带返回按钮 -->
+  <view class="nav-bar">
+    <view class="back-btn" bindtap="navigateBack">
+      <image src="/images/icon-back.png" mode="widthFix"></image>
+    </view>
+    <view class="nav-title">签到历史</view>
+    <view class="empty-btn"></view>
+  </view>
+
+  <!-- 历史列表：下拉刷新+上拉加载 -->
+  <scroll-view 
+    class="history-list"
+    scroll-y
+    style="height: calc(100vh - 48px);"
+    refresher-enabled
+    bindrefresherrefresh="refreshHistory"
+    bindscrolltolower="loadMoreHistory"
+    refresher-background="#F5F7FA"
+  >
+    <!-- 列表项：简约卡片，仅展示关键信息 -->
+    <view class="history-item" wx:for="{{checkinList}}" wx:key="id">
+      <view class="item-header">
+        <view class="item-date">{{item.date}}</view>
+        <view class="item-status {{item.status === 'normal' ? 'normal' : 'abnormal'}}">
+          {{item.status === 'normal' ? '正常' : '异常'}}
+        </view>
+      </view>
+      <view class="item-content">
+        <view class="content-label">签到时间：</view>
+        <view class="content-value">{{item.checkinTime}}</view>
+      </view>
+    </view>
+
+    <!-- 空状态：友好提示 -->
+    <view class="empty-state" wx:if="{{checkinList.length === 0 && !isLoading}}">
+      <image src="/images/icon-empty-history.png" mode="widthFix"></image>
+      <view class="empty-text">暂无签到记录</view>
+      <view class="empty-tip">完成首次签到后将显示记录</view>
+    </view>
+
+    <!-- 加载中：简约图标 -->
+    <view class="loading-state" wx:if="{{isLoading}}">
+      <image src="/images/icon-loading.png" mode="widthFix"></image>
+      <view class="loading-text">加载中...</view>
+    </view>
+  </scroll-view>
+</view>

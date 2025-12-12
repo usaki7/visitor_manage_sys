@@ -1,0 +1,77 @@
+<!-- 安全须知详情页 -->
+<view class="detail-container">
+  <!-- 顶部导航栏：返回按钮+标题 -->
+  <view class="nav-bar">
+    <view class="nav-inner">
+      <view class="nav-back" bindtap="navigateBack">
+        <image src="/images/icon-back.png" mode="widthFix" class="back-icon"></image>
+      </view>
+      <text class="nav-title">安全须知详情</text>
+      <view class="nav-placeholder"></view>
+    </view>
+  </view>
+
+  <!-- 内容滚动区 -->
+  <scroll-view class="content-scroll" scroll-y>
+    <view class="content-wrapper">
+      <!-- 1. 须知标题 -->
+      <view class="detail-title">{{guidelineInfo.title}}</view>
+
+      <!-- 2. 信息标签栏 -->
+      <view class="info-tag-group">
+        <view class="info-tag">类型：{{guidelineInfo.typeDisplay || '通用类型'}}</view>
+        <view class="info-tag">项目：{{guidelineInfo.projectName || '未关联项目'}}</view>
+        <view class="status-tag">{{guidelineInfo.validUntil || '永久有效'}}</view>
+      </view>
+
+      <!-- 3. 创建时间 -->
+      <view class="create-time">发布时间：{{guidelineInfo.createDate || '未知时间'}}</view>
+
+      <!-- 4. 条款内容区 -->
+      <view class="clause-section">
+        <text class="section-heading">条款内容</text>
+        <view class="clause-content">
+          {{guidelineInfo.content || '暂无条款内容'}}
+        </view>
+      </view>
+
+      <!-- 5. 附件区域（如有） -->
+      <view class="attachment-section" wx:if="{{guidelineInfo.attachments.length > 0}}">
+        <text class="section-heading">相关附件</text>
+        <view class="attachment-list">
+          <view 
+            class="attachment-item" 
+            wx:for="{{guidelineInfo.attachments}}" 
+            wx:key="id"
+            bindtap="downloadAttachment"
+            data-url="{{item.file_url}}"
+            data-name="{{item.file_name}}"
+          >
+            <image src="/images/icon-file.png" class="file-icon"></image>
+            <view class="file-info">
+              <text class="file-name">{{item.file_name}}</text>
+              <text class="file-size">{{item.file_size || '0'}}KB</text>
+            </view>
+            <image src="/images/icon-download.png" class="download-icon"></image>
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 底部确认按钮（未读时显示） -->
+  <button 
+    class="confirm-btn" 
+    bindtap="confirmReadAndBack"
+    wx:if="{{!guidelineInfo.isRead}}"
+    loading="{{loading}}"
+  >
+    确认已阅读并返回
+  </button>
+
+  <!-- 已读提示（已读时显示） -->
+  <view class="read-tip" wx:if="{{guidelineInfo.isRead}}">
+    <image src="/images/icon-checked.png" class="read-icon"></image>
+    <text class="read-text">您已完成阅读此安全须知</text>
+  </view>
+</view>

@@ -1,0 +1,142 @@
+<!-- 页面容器（模拟纸张） -->
+<view class="paper-container">
+  <!-- 顶部导航（弱化设计，不抢内容风头） -->
+  <view class="navbar">
+    <button class="back-btn" bindtap="navigateBack">
+      <icon type="left" size="20"></icon>
+    </button>
+    <view class="nav-title">安全须知</view>
+    <button wx:if="{{!isEditMode && !loading && !error}}" 
+            class="edit-btn" 
+            bindtap="switchToEditMode">
+      编辑
+    </button>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading" wx:if="{{loading}}">
+    <view class="paper-loading">加载中...</view>
+  </view>
+
+  <!-- 错误提示 -->
+  <view class="error" wx:if="{{!loading && error}}">
+    <text>{{error}}</text>
+    <button bindtap="loadGuidelineDetail" data-id="{{guidelineId}}">重新加载</button>
+  </view>
+
+  <!-- 内容区域（查看模式） -->
+  <view class="content" wx:if="{{!isEditMode && !loading && !error}}">
+    <!-- 标题区（类似纸质文档标题） -->
+    <view class="title-section">
+      <text class="main-title">{{guideline.title}}</text>
+      
+      <!-- 文档元信息（类似纸质文档的页眉） -->
+      <view class="doc-meta">
+        <text class="meta-item">类型：{{guideline.type}}</text>
+        <text class="meta-item">项目：{{guideline.project_name}}</text>
+        <text class="meta-item status-{{guideline.status}}">
+          {{guideline.status_text}}
+        </text>
+        <text class="meta-item">创建日期：{{guideline.create_time}}</text>
+      </view>
+    </view>
+
+    <!-- 条款内容区（模拟纸质条款列表） -->
+    <view class="clauses-section">
+      <view class="section-header">安全须知内容</view>
+      <view class="clauses-list">
+        <view wx:for="{{guideline.clauses}}" wx:key="id" class="clause-item">
+          <view class="clause-number">{{index+1}}</view>
+          <view class="clause-content">{{item.content}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 附件区（类似纸质文档的附件栏） -->
+    <view class="attachments-section" wx:if="{{guideline.attachments.length > 0}}">
+      <view class="section-header">附件材料</view>
+      <view class="attachments-list">
+        <view wx:for="{{guideline.attachments}}" wx:key="id" class="attachment-item">
+          <icon type="file" size="16" class="file-icon"></icon>
+          <button bindtap="downloadAttachment" 
+                  data-url="{{item.url}}" 
+                  data-name="{{item.name}}"
+                  class="file-name">
+            {{item.name}}
+          </button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 编辑模式（保持简约风格，与查看模式视觉统一） -->
+  <view class="edit-content" wx:if="{{isEditMode && !loading && !error}}">
+    <input class="edit-input title-input"
+           placeholder="请输入标题"
+           value="{{guideline.title}}"
+           data-field="title"
+           bindinput="onInputChange"/>
+    
+    <view class="edit-meta">
+      <view class="edit-meta-item">
+        <text class="meta-label">类型：</text>
+        <input class="edit-input small"
+               value="{{guideline.type}}"
+               data-field="type"
+               bindinput="onInputChange"/>
+      </view>
+      <view class="edit-meta-item">
+        <text class="meta-label">项目：</text>
+        <input class="edit-input small"
+               value="{{guideline.project_name}}"
+               data-field="project_name"
+               bindinput="onInputChange"/>
+      </view>
+      <view class="edit-meta-item">
+        <text class="meta-label">状态：</text>
+        <picker value="{{guideline.status}}" 
+                range="{{['active', 'draft', 'inactive']}}"
+                range-key="{{['生效中', '草稿', '已下架'][index]}}"
+                bindchange="onStatusChange">
+          <view class="picker-view">{{getStatusText(guideline.status)}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="clauses-section">
+      <view class="section-header">条款内容</view>
+      <view class="clauses-list edit-clauses">
+        <view wx:for="{{guideline.clauses}}" wx:key="id" class="edit-clause-item">
+          <view class="clause-number">{{index+1}}</view>
+          <textarea class="clause-input"
+                    placeholder="请输入条款内容"
+                    value="{{item.content}}"
+                    bindinput="updateClauseContent"
+                    data-index="{{index}}"/>
+          <button class="del-btn" 
+                  bindtap="deleteClause" 
+                  data-index="{{index}}">×</button>
+        </view>
+        <button class="add-clause-btn" bindtap="addClause">+ 添加条款</button>
+      </view>
+    </view>
+
+    <view class="attachments-section" wx:if="{{guideline.attachments.length > 0}}">
+      <view class="section-header">已有附件</view>
+      <view class="attachments-list">
+        <view wx:for="{{guideline.attachments}}" wx:key="id" class="attachment-item">
+          <icon type="file" size="16" class="file-icon"></icon>
+          <text class="existing-file">{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+
+    <button class="upload-btn" bindtap="uploadAttachment">上传新附件</button>
+
+    <view class="edit-actions">
+      <button class="cancel-btn" bindtap="cancelEdit">取消</button>
+      <button class="save-btn" bindtap="saveChanges" loading="{{submitting}}">保存文档</button>
+    </view>
+  </view>
+</view>
+    

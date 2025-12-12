@@ -1,0 +1,175 @@
+<!-- pages/index/project_edit.wxml -->
+<view class="container">
+  <!-- 顶部导航栏 -->
+  <view class="navbar">
+    <view class="nav-left" bindtap="onCancel">
+      <image src="/images/back_arrow.png" class="nav-icon-back"></image>
+    </view>
+    <view class="nav-title">{{isEditMode ? '修改项目信息' : '创建项目'}}</view>
+    <view class="nav-right"></view>
+  </view>
+
+  <!-- 页面内容 -->
+  <scroll-view scroll-y class="main-content">
+    <form bindsubmit="onSubmit">
+      <!-- 项目名称 -->
+      <view class="form-item">
+        <text class="label required">项目名称</text>
+        <input
+          class="input"
+          placeholder="请输入项目名称"
+          value="{{formData.name}}"
+          data-field="name"
+          bindinput="onInputChange"
+        />
+      </view>
+
+      <!-- 项目编号 -->
+      <view class="form-item">
+        <text class="label required">项目编号</text>
+        <view class="input-with-btn">
+          <input
+            class="input"
+            placeholder="请输入项目编号"
+            value="{{formData.code}}"
+            data-field="code"
+            bindinput="onInputChange"
+            disabled="{{isEditMode}}"
+          />
+          <button class="generate-btn" bindtap="generateProjectCode" wx:if="{{!isEditMode}}">生成</button>
+        </view>
+      </view>
+
+      <!-- 分包商名称 -->
+      <view class="form-item">
+        <text class="label required">分包商名称</text>
+        <picker
+          mode="selector"
+          range="{{companyList}}"
+          range-key="company_name"
+          value="{{selectedCompanyIndex}}"
+          bindchange="onCompanyChange"
+        >
+          <view class="picker-selector">
+            {{selectedCompanyIndex !== null ? companyList[selectedCompanyIndex].company_name : '请选择分包商公司'}}
+            <image src="/images/arrow_right.png" class="picker-arrow"></image>
+          </view>
+        </picker>
+      </view>
+
+      <!-- 负责人 -->
+      <view class="form-item">
+        <text class="label">负责人</text>
+        <picker
+          mode="selector"
+          range="{{leaderList}}"
+          range-key="username"
+          value="{{selectedLeaderIndex}}"
+          bindchange="onLeaderChange"
+          disabled="{{!formData.subcontractor}}"
+        >
+          <view class="picker-selector">
+            {{selectedLeaderIndex !== null ? leaderList[selectedLeaderIndex].username : '请选择负责人'}}
+            <image src="/images/arrow_right.png" class="picker-arrow"></image>
+          </view>
+        </picker>
+      </view>
+
+      <!-- 起始日期 -->
+      <view class="form-item">
+        <text class="label required">起始日期</text>
+        <picker
+          mode="date"
+          value="{{formData.start_date}}"
+          start="{{minStartDate}}"
+          end="2050-12-31"
+          data-field="start_date"
+          bindchange="onDateChange"
+        >
+          <view class="picker-selector">
+            {{formData.start_date || '请选择起始日期'}}
+            <image src="/images/calendar.png" class="picker-icon"></image>
+          </view>
+        </picker>
+      </view>
+
+      <!-- 结束日期 -->
+      <view class="form-item">
+        <text class="label">结束日期</text>
+        <picker
+          mode="date"
+          value="{{formData.end_date}}"
+          start="{{formData.start_date || minStartDate}}"
+          end="2050-12-31"
+          data-field="end_date"
+          bindchange="onDateChange"
+        >
+          <view class="picker-selector">
+            {{formData.end_date || '请选择结束日期'}}
+            <image src="/images/calendar.png" class="picker-icon"></image>
+          </view>
+        </picker>
+      </view>
+
+      <!-- 项目状态 -->
+      <view class="form-item" wx:if="{{isEditMode}}">
+        <text class="label">项目状态</text>
+        <picker
+          mode="selector"
+          range="{{statusOptions}}"
+          range-key="label"
+          value="{{selectedStatusIndex}}"
+          bindchange="onStatusChange"
+        >
+          <view class="picker-selector">
+            {{selectedStatusIndex !== null ? statusOptions[selectedStatusIndex].label : '请选择项目状态'}}
+            <image src="/images/arrow_right.png" class="picker-arrow"></image>
+          </view>
+        </picker>
+      </view>
+
+      <!-- 签到位置 -->
+      <view class="form-item">
+        <text class="label">签到位置</text>
+        <view class="input-with-btn">
+          <input
+            class="input"
+            placeholder="请选择签到位置"
+            value="{{formData.checkin_location}}"
+            data-field="checkin_location"
+            bindinput="onInputChange"
+            disabled
+          />
+          <button class="select-location-btn" bindtap="selectLocation">选择</button>
+        </view>
+      </view>
+
+      <!-- 提交按钮 -->
+      <view class="button-group">
+        <button class="cancel-btn" bindtap="onCancel">取消</button>
+        <button
+          class="submit-btn"
+          form-type="submit"
+          disabled="{{!canSubmit || loading}}"
+          loading="{{loading}}"
+        >
+          {{isEditMode ? '保存修改' : '创建项目'}}
+        </button>
+      </view>
+    </form>
+  </scroll-view>
+
+  <!-- 成功提示弹窗 -->
+  <view class="success-modal-mask" wx:if="{{showSuccess}}">
+    <view class="success-modal-content">
+      <image src="/images/success_icon.png" class="success-icon"></image>
+      <text class="success-message">{{successMessage}}</text>
+      <button class="success-btn" bindtap="onCloseSuccessModal">确定</button>
+    </view>
+  </view>
+
+  <!-- Toast 提示 -->
+  <view class="toast-container" wx:if="{{showToast}}" animation="{{toastAnimation.export()}}">
+    <text class="toast-message">{{toastMessage}}</text>
+  </view>
+</view>

@@ -1,0 +1,123 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/register/register",
+
+    "pages/manage/index/index",
+    "pages/manage/subcontractor/subcontractor",
+    "pages/manage/safety/safety",
+    "pages/manage/safety/createSI",
+    "pages/manage/safety/SGDetail",
+    "pages/manage/safety/content",
+    "pages/manage/safety/matchSP",
+    "pages/manage/closure/closure",
+    "pages/manage/mine/mine",
+
+    "pages/manage/logs/logs",
+    "pages/manage/hazard/hazerd",
+    "pages/manage/personnel/personnel",
+    "pages/manage/subcontractor/add",
+    "pages/manage/mine/edit_info",
+    "pages/manage/subcontractor/detail",
+    "pages/manage/subcontractor/edit",
+    "pages/manage/index/project_detail",
+    
+    "pages/manage/index/project_add",
+    "pages/manage/index/project_edit"
+  ],
+
+  "subpackages": [
+    {
+      "root": "pages/contractor",
+      "name": "contractor",
+      "independent": true,
+      "pages": [
+        "index/index",
+        "team/team",
+        "safety/safety",
+        "mine/mine",
+        "mine/edit_info",
+        "checkin/checkin",
+        "custom-tab-bar/index",
+        "team/project_team",
+        "team/creat_staff"
+      ]
+    },
+    {
+      "root": "pages/user",
+      "name": "user",
+      "independent": true, 
+      "pages": [
+        "index/index",
+        "checkin/checkin", 
+        "history/history", 
+        "profile/profile", 
+        "custom-tab-bar/index" ,
+        "mine/mine",
+        "index/guideline_detail"
+      ]
+    }
+  ],
+
+  "tabBar": {
+    "custom": false,  
+    "color": "#999",  
+    "selectedColor": "#000000", 
+    "backgroundColor": "#D3D3D3",  
+    "borderStyle": "black",  
+    "list": [
+    
+      {
+        "pagePath": "pages/manage/index/index",
+        "text": "项目",
+        "iconPath": "/images/tab/index-default.png",
+        "selectedIconPath": "/images/tab/index-selected.png"
+      },
+      {
+        "pagePath": "pages/manage/subcontractor/subcontractor",
+        "text": "人员",
+        "iconPath": "/images/tab/sub-default.png",
+        "selectedIconPath": "/images/tab/sub-selected.png"
+      },
+      {
+        "pagePath": "pages/manage/safety/safety",
+        "text": "安全",
+        "iconPath": "/images/tab/safety-default.png",
+        "selectedIconPath": "/images/tab/safety-selected.png"
+      },
+      {
+        "pagePath": "pages/manage/closure/closure",
+        "text": "收尾&调查",
+        "iconPath": "/images/tab/closure-default.png",
+        "selectedIconPath": "/images/tab/closure-selected.png"
+      },
+      {
+        "pagePath": "pages/manage/mine/mine",
+        "text": "我的",
+        "iconPath": "/images/tab/mine-default.png",
+        "selectedIconPath": "/images/tab/mine-selected.png"
+      }
+    ]
+  },
+
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "Weixin",
+    "navigationBarBackgroundColor": "#ffffff"
+  },
+  "style": "v2",
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+
+  "plugins": {
+    "chooseLocation": {
+      "version": "1.0.12",
+      "provider": "wx76a9a06e5b4e693e"
+    }
+  },
+  "requiredPrivateInfos": ["getLocation", "chooseLocation"],
+  "permission": {
+    "scope.userLocation": { "desc": "你的位置信息将用于小程序定位" }
+  }
+}

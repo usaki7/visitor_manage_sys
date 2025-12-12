@@ -1,0 +1,296 @@
+<!-- 顶部导航栏 -->
+<view class="navbar">
+  <view class="nav-left" bindtap="navigateBack">
+    <icon type="back" size="20" color="#FFFFFF"></icon>
+    <text class="nav-title">{{isEditMode ? '编辑安全须知' : '创建安全须知'}}</text>
+  </view>
+  <view class="nav-right">
+    <button class="cancel-btn" bindtap="cancelEdit">取消</button>
+    <button class="save-btn" bindtap="submitForm" disabled="{{!hasEditPermission}}">
+      {{isEditMode ? '保存修改' : '创建须知'}}
+    </button>
+  </view>
+</view>
+
+<!-- 主内容区 -->
+<scroll-view class="content-scroll" scroll-y>
+  <!-- 基础信息表单（修复项目选择器语法） -->
+  <view class="form-section">
+    <text class="section-title">基础信息</text>
+    
+    <!-- 关联项目选择器 -->
+    <view class="form-item">
+      <text class="item-label required">关联项目</text>
+      <picker 
+        value="{{selectedProjectIndex}}"  
+        range="{{projectNames}}"          
+        bindchange="onProjectChange"
+        disabled="{{!hasEditPermission || projects.length === 0}}"
+        class="project-picker"
+      >
+        <view class="picker-view">
+          {{projects.length > 0 ? projectNames[selectedProjectIndex] : '暂无可用项目'}}
+        </view>
+      </picker>
+      <!-- 无项目时的提示 -->
+      <text class="tip-text" wx:if="{{projects.length === 0 && hasEditPermission}}">
+        暂无项目可关联，请先创建项目
+      </text>
+    </view>
+    
+    <!-- 类别选择 -->
+    <view class="form-item">
+      <text class="item-label required">所属类别</text>
+      <picker 
+        value="{{selectedType}}" 
+        range="{{allTypes}}" 
+        bindchange="onTypeChange"
+        disabled="{{!hasEditPermission}}"
+        class="normal-picker"
+      >
+        <view class="picker-view">{{allTypes[selectedType]}}</view>
+      </picker>
+    </view>
+    
+    <!-- 标题输入 -->
+    <view class="form-item">
+      <text class="item-label required">标题</text>
+      <input 
+        value="{{formData.title}}" 
+        placeholder="如：SMO RS项目供应商安全须知"
+        bindinput="onInputChange"
+        data-key="title"
+        disabled="{{!hasEditPermission}}"
+        class="form-input"
+      ></input>
+    </view>
+    
+    <!-- 版本号 -->
+    <view class="form-item">
+      <text class="item-label required">版本号</text>
+      <input 
+        value="{{formData.version}}" 
+        placeholder="如：V1.0"
+        bindinput="onInputChange"
+        data-key="version"
+        disabled="{{!hasEditPermission}}"
+        class="form-input"
+      ></input>
+    </view>
+    
+    <!-- 状态切换 -->
+    <view class="form-item">
+      <text class="item-label">状态</text>
+      <view class="status-switch">
+        <switch 
+          checked="{{formData.status === 'active'}}" 
+          bindchange="onStatusChange"
+          disabled="{{!hasEditPermission}}"
+          color="#2F54EB"
+        ></switch>
+        <text class="status-text">
+          {{formData.status === 'active' ? '生效（用户可见）' : '草稿（仅自己可见）'}}
+        </text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 条款编辑+预览区 -->
+  <view class="form-section">
+    <text class="section-title">安全条款</text>
+    
+    <!-- 工具按钮 -->
+    <view class="clause-tools">
+      <button 
+        class="tool-btn add-btn" 
+        bindtap="addClause"
+        disabled="{{!hasEditPermission}}"
+      >
+        <icon type="add" size="16"></icon> 添加条款
+      </button>
+      <button 
+        class="tool-btn template-btn" 
+        bindtap="loadTemplate"
+        disabled="{{!hasEditPermission}}"
+      >
+        <icon type="doc" size="16"></icon> 加载供应商模板
+      </button>
+    </view>
+    
+    <!-- 权限提示 -->
+    <view class="permission-tip" wx:if="{{!hasEditPermission}}">
+      <icon type="warn" size="16" color="#FAAD14"></icon>
+      <text>仅创建者可编辑内容，以下为预览模式</text>
+    </view>
+    
+    <!-- 编辑-预览切换（移动端） -->
+    <view class="view-tabs" wx:if="{{isMobile}}">
+      <view 
+        class="tab-item {{currentView === 'edit' ? 'tab-active' : ''}}" 
+        bindtap="switchView" 
+        data-view="edit"
+      >
+        编辑模式
+      </view>
+      <view 
+        class="tab-item {{currentView === 'preview' ? 'tab-active' : ''}}" 
+        bindtap="switchView" 
+        data-view="preview"
+      >
+        预览模式
+      </view>
+    </view>
+    
+    <!-- 分栏布局（平板/PC端） -->
+    <view class="edit-preview-container" wx:if="{{!isMobile}}">
+      <!-- 左侧：编辑区 -->
+      <view class="edit-area" wx:if="{{hasEditPermission}}">
+        <text class="area-title">编辑区（纯文本输入）</text>
+        <view class="clause-list">
+          <view class="clause-item" wx:for="{{formData.clauses}}" wx:key="uniqueId">
+            <view class="clause-number">
+              {{index + 1}}.
+              <text class="required-tag" wx:if="{{item.isRequired}}">必选</text>
+            </view>
+            <textarea 
+              class="clause-content" 
+              placeholder="请输入第{{index + 1}}条条款内容"
+              value="{{item.content}}"
+              bindinput="onClauseChange"
+              data-index="{{index}}"
+              disabled="{{!hasEditPermission}}"
+            ></textarea>
+            <button 
+              class="delete-btn" 
+              bindtap="deleteClause" 
+              data-index="{{index}}"
+              wx:if="{{!item.isRequired && hasEditPermission}}"
+            >
+              <icon type="clear" size="16"></icon>
+            </button>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 右侧：预览区 -->
+      <view class="preview-area">
+        <text class="area-title">预览区（用户端效果）</text>
+        <view class="preview-content">
+          <text class="preview-title">{{formData.title || '【请输入标题】'}}</text>
+          <text class="preview-meta">版本：{{formData.version || 'V1.0'}} · 类别：{{allTypes[selectedType]}}</text>
+          <text class="preview-project" wx:if="{{projects.length > 0}}">
+            关联项目：{{projectNames[selectedProjectIndex]}}
+          </text>
+          
+          <view class="preview-clauses">
+            <view class="preview-clause" wx:for="{{formData.clauses}}" wx:key="uniqueId">
+              <text class="preview-number">{{index + 1}}.</text>
+              <text class="preview-text">{{item.content || '（此处为空，请输入条款内容）'}}</text>
+            </view>
+          </view>
+          
+          <!-- 附件预览 -->
+          <view class="preview-attachments" wx:if="{{formData.attachments.length > 0}}">
+            <text class="preview-attach-title">补充附件：</text>
+            <view class="preview-attach-item" wx:for="{{formData.attachments}}" wx:key="fileId">
+              <icon 
+                type="{{item.fileType === 'pdf' ? 'file-pdf' : 'file-word'}}" 
+                size="16" 
+                class="{{item.fileType === 'pdf' ? 'pdf-icon' : 'word-icon'}}"
+              ></icon>
+              <text>{{item.fileName}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 移动端：单栏切换 -->
+    <view class="mobile-edit-area" wx:if="{{isMobile && currentView === 'edit' && hasEditPermission}}">
+      <text class="area-title">编辑区（纯文本输入）</text>
+      <view class="clause-list">
+        <view class="clause-item" wx:for="{{formData.clauses}}" wx:key="uniqueId">
+          <view class="clause-number">
+            {{index + 1}}.
+            <text class="required-tag" wx:if="{{item.isRequired}}">必选</text>
+          </view>
+          <textarea 
+            class="clause-content" 
+            placeholder="请输入第{{index + 1}}条条款内容"
+            value="{{item.content}}"
+            bindinput="onClauseChange"
+            data-index="{{index}}"
+          ></textarea>
+          <button 
+            class="delete-btn" 
+            bindtap="deleteClause" 
+            data-index="{{index}}"
+            wx:if="{{!item.isRequired}}"
+          >
+            <icon type="clear" size="16"></icon>
+          </button>
+        </view>
+      </view>
+    </view>
+    
+    <view class="mobile-preview-area" wx:if="{{isMobile && currentView === 'preview'}}">
+      <text class="area-title">预览区（用户端效果）</text>
+      <view class="preview-content">
+        <text class="preview-title">{{formData.title || '【请输入标题】'}}</text>
+        <text class="preview-meta">版本：{{formData.version || 'V1.0'}} · 类别：{{allTypes[selectedType]}}</text>
+        <text class="preview-project" wx:if="{{projects.length > 0}}">
+          关联项目：{{projectNames[selectedProjectIndex]}}
+        </text>
+        
+        <view class="preview-clauses">
+          <view class="preview-clause" wx:for="{{formData.clauses}}" wx:key="uniqueId">
+            <text class="preview-number">{{index + 1}}.</text>
+            <text class="preview-text">{{item.content || '（此处为空，请输入条款内容）'}}</text>
+          </view>
+        </view>
+        
+        <view class="preview-attachments" wx:if="{{formData.attachments.length > 0}}">
+          <text class="preview-attach-title">补充附件：</text>
+          <view class="preview-attach-item" wx:for="{{formData.attachments}}" wx:key="fileId">
+            <icon 
+              type="{{item.fileType === 'pdf' ? 'file-pdf' : 'file-word'}}" 
+              size="16" 
+              class="{{item.fileType === 'pdf' ? 'pdf-icon' : 'word-icon'}}"
+            ></icon>
+            <text>{{item.fileName}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 附件上传区 -->
+  <view class="form-section" wx:if="{{hasEditPermission}}">
+    <text class="section-title">补充附件</text>
+    <button 
+      class="upload-btn" 
+      bindtap="chooseAttachment"
+      disabled="{{!hasEditPermission}}"
+    >
+      <icon type="upload" size="16"></icon> 上传附件（支持PDF/Word，≤10MB）
+    </button>
+    <view class="attachment-list" wx:for="{{formData.attachments}}" wx:key="fileId">
+      <view class="attachment-item">
+        <icon 
+          type="{{item.fileType === 'pdf' ? 'file-pdf' : 'file-word'}}" 
+          size="20" 
+          class="{{item.fileType === 'pdf' ? 'pdf-icon' : 'word-icon'}}"
+        ></icon>
+        <text class="attachment-name">{{item.fileName}}</text>
+        <text class="attachment-size">{{item.fileSizeText}}</text>
+        <button 
+          bindtap="deleteAttachment" 
+          data-index="{{index}}" 
+          class="attachment-delete"
+        >
+          <icon type="clear" size="16"></icon>
+        </button>
+      </view>
+    </view>
+  </view>
+</scroll-view>

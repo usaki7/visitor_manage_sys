@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "contractor-tab-bar": "/pages/contractor/custom-tab-bar/index"
+  }
+  
+}

@@ -1,0 +1,276 @@
+<view class="project-create-container">
+  <!-- 顶部导航栏（带渐变阴影） -->
+  <view class="navbar">
+    <view class="nav-left" bindtap="onCancel">
+      <icon type="arrowleft" size="32" color="#fff"></icon>
+    </view>
+    <view class="nav-title">创建项目</view>
+    <view class="nav-right"></view>
+  </view>
+
+  <!-- 进度指示器（优化动画） -->
+  <view class="progress-container">
+    <view class="progress-bar">
+      <view class="progress-track">
+        <view class="progress-fill" style="width: 50%;"></view>
+      </view>
+      <view class="progress-steps">
+        <view class="step active">
+          <text>1</text>
+          <view class="step-pulse"></view>
+        </view>
+        <view class="step">
+          <text>2</text>
+        </view>
+      </view>
+    </view>
+    <view class="progress-texts">
+      <view class="progress-text active">基本信息</view>
+      <view class="progress-text">项目详情</view>
+    </view>
+  </view>
+
+  <!-- 表单容器（增加卡片悬浮感） -->
+  <form bindsubmit="onSubmit" class="form-container">
+    <!-- 第一步：基本信息卡片 -->
+    <view class="form-card animate-in">
+      <view class="card-header">
+        <text class="card-title">项目基本信息</text>
+        <text class="card-desc">填写项目核心标识信息</text>
+      </view>
+      
+      <view class="form-item">
+        <view class="item-label required">项目名称</view>
+        <view class="item-input">
+          <input 
+            name="name" 
+            placeholder="请输入项目名称（2-50字）" 
+            value="{{formData.name}}"
+            bindinput="onInputChange"
+            data-field="name"
+            maxlength="50"
+            class="input-control"
+          />
+        </view>
+      </view>
+      
+      <view class="form-item">
+        <view class="item-label required">项目编号</view>
+        <view class="item-input">
+          <input 
+            name="code" 
+            placeholder="请输入项目编号" 
+            value="{{formData.code}}"
+            bindinput="onInputChange"
+            data-field="code"
+            maxlength="50"
+            class="input-control"
+          />
+          <button 
+            class="generate-btn" 
+            bindtap="generateProjectCode"
+            hover-class="generate-btn-hover"
+            style="width: auto;"
+          >
+            自动生成
+          </button>
+        </view>
+      </view>
+      
+      <view class="form-item">
+        <view class="item-label required">分包商公司</view>
+        <view class="item-input select-input">
+          <picker 
+            mode="selector"
+            range="{{companyList}}"
+            range-key="company_name"
+            value="{{selectedCompanyIndex}}"
+            bindchange="onCompanyChange"
+          >
+            <view class="picker-view">
+              {{selectedCompanyIndex !== null ? companyList[selectedCompanyIndex].company_name : '请选择分包商公司'}}
+            </view>
+          </picker>
+          <icon type="arrowright" size="24" color="#999" class="arrow-icon"></icon>
+        </view>
+      </view>
+      
+      <view class="form-item">
+        <view class="item-label">分包商负责人</view>
+        <view class="item-input select-input">
+          <picker 
+            mode="selector"
+            range="{{leaderList}}"
+            range-key="username"
+            value="{{selectedLeaderIndex}}"
+            bindchange="onLeaderChange"
+          >
+            <view class="picker-view">
+              {{selectedLeaderIndex !== null ? leaderList[selectedLeaderIndex].username : '请选择负责人'}}
+            </view>
+          </picker>
+          <icon type="arrowright" size="24" color="#999" class="arrow-icon"></icon>
+        </view>
+      </view>
+    </view>
+
+    <!-- 第二步：项目详情卡片（延迟动画） -->
+    <view class="form-card animate-in" style="animation-delay: 100ms;">
+      <view class="card-header">
+        <text class="card-title">项目详情信息</text>
+        <text class="card-desc">完善项目时间与位置信息</text>
+      </view>
+      
+      <view class="form-item">
+        <view class="item-label required">项目起始日期</view>
+        <view class="item-input">
+          <picker 
+            mode="date"
+            start="{{minStartDate}}"
+            value="{{formData.start_date}}"
+            bindchange="onDateChange"
+            data-field="start_date"
+          >
+            <view class="picker-view">
+              {{formData.start_date || '请选择起始日期'}}
+            </view>
+          </picker>
+          <icon type="calendar" size="24" color="#999" class="calendar-icon"></icon>
+        </view>
+      </view>
+      
+      <view class="form-item">
+        <view class="item-label">项目结束日期</view>
+        <view class="item-input">
+          <picker 
+            mode="date"
+            start="{{formData.start_date || minStartDate}}"
+            value="{{formData.end_date}}"
+            bindchange="onDateChange"
+            data-field="end_date"
+          >
+            <view class="picker-view">
+              {{formData.end_date || '请选择结束日期（可选）'}}
+            </view>
+          </picker>
+          <icon type="calendar" size="24" color="#999" class="calendar-icon"></icon>
+        </view>
+      </view>
+      
+      <!-- 仅保留开始与截止时间的签到设置区域 -->
+      <view class="time-section">
+        <view class="card-header">
+          <text class="card-title">签到时间设置</text>
+        </view>
+        
+        <view class="form-item">
+          <view class="item-label required">开始签到时间</view>
+          <view class="item-input">
+            <picker 
+              mode="time"
+              value="{{formData.checkin_start_time}}"
+              bindchange="onTimeChange"
+              data-field="checkin_start_time"
+            >
+              <view class="picker-view">
+                {{formData.checkin_start_time || '请选择开始时间（如 08:30）'}}
+              </view>
+            </picker>
+            <icon type="clock" size="24" color="#999" class="time-icon"></icon>
+          </view>
+        </view>
+        
+        <view class="form-item">
+          <view class="item-label required">签到截止时间</view>
+          <view class="item-input">
+            <picker 
+              mode="time"
+              value="{{formData.checkin_end_time}}"
+              bindchange="onTimeChange"
+              data-field="checkin_end_time"
+            >
+              <view class="picker-view">
+                {{formData.checkin_end_time || '请选择截止时间（如 09:30）'}}
+              </view>
+            </picker>
+            <icon type="clock" size="24" color="#999" class="time-icon"></icon>
+          </view>
+        </view>
+      </view>
+      
+      <view class="form-item">
+        <view class="item-label required">签到位置</view>
+        <view class="item-input">
+          <input 
+            name="checkin_location" 
+            placeholder="输入项目签到位置" 
+            value="{{formData.checkin_location}}"
+            bindinput="onInputChange"
+            data-field="checkin_location"
+            class="input-control"
+          />
+          <button 
+            class="map-select-btn"  
+            bindtap="selectLocation"
+            hover-class="map-select-btn-hover"
+            style="width: 120rpx;"
+          >
+            <image src="/images/location.png" mode="aspectFit" style="width: 100%; height: 100%;"/>
+          </button>
+        </view>
+      </view>
+    </view>
+
+    <!-- 提交按钮区域 -->
+    <view class="submit-area">
+      <button 
+        form-type="submit"
+        class="submit-btn"
+        loading="{{loading}}"
+        disabled="{{loading || !canSubmit}}"
+        hover-class="submit-btn-hover"
+      >
+        {{loading ? '创建中...' : '创建项目'}}
+      </button>
+      <button 
+        class="cancel-btn"
+        bindtap="onCancel"
+        hover-class="cancel-btn-hover"
+      >
+        取消
+      </button>
+    </view>
+  </form>
+
+  <!-- 提示弹窗 -->
+  <view class="toast" wx:if="{{showToast}}" animation="{{toastAnimation}}">
+    {{toastMessage}}
+  </view>
+
+  <!-- 成功提示（添加关闭按钮） -->
+  <view class="success-modal" wx:if="{{showSuccess}}">
+    <view class="success-icon">
+      <icon type="success" size="60" color="#07c160"></icon>
+    </view>
+    <view class="success-title">项目创建成功</view>
+    <view class="success-desc">项目已成功创建并进入未启动状态</view>
+    
+    <!-- 关闭按钮区域 -->
+    <view class="success-actions">
+      <button 
+        class="success-btn close-btn" 
+        bindtap="onCloseSuccessModal"
+        hover-class="success-btn-hover"
+      >
+        关闭
+      </button>
+      <button 
+        class="success-btn continue-btn" 
+        bindtap="onContinueCreate"
+        hover-class="success-btn-hover"
+      >
+        继续创建
+      </button>
+    </view>
+  </view>
+</view>

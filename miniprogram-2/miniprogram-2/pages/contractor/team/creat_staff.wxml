@@ -1,0 +1,217 @@
+<!-- 单独创建人员页面 - create-staff.wxml -->
+<view class="page-container">
+  <!-- 顶部导航栏（带返回按钮） -->
+  <view class="nav-bar">
+    <view class="nav-left" bindtap="navBack">
+      <image src="/images/icon/back.png" class="back-icon" mode="aspectFit"></image>
+    </view>
+    <view class="nav-title">创建新人员</view>
+    <view class="nav-right"></view>
+  </view>
+
+  <!-- 主要内容区 -->
+  <scroll-view class="content-scroll" scroll-y="true">
+    <view class="content-container">
+      <!-- 权限提示（根据当前用户角色动态显示） -->
+      <view class="permission-tip" wx:if="{{allowedRoles.length > 0}}">
+        <image src="/images/icon/info.png" class="tip-icon" mode="aspectFit"></image>
+        <text class="tip-text">您有权创建以下角色：{{allowedRolesText}}</text>
+      </view>
+
+      <!-- 创建表单 -->
+      <form class="create-form" bindsubmit="submitCreateStaff" bindreset="resetForm">
+        <!-- 基本信息卡片 -->
+        <view class="form-card">
+          <view class="card-title">基本信息</view>
+          
+          <!-- 用户名 -->
+          <view class="form-group">
+            <text class="form-label required">用户名</text>
+            <input 
+              type="text" 
+              class="form-input" 
+              name="username" 
+              placeholder="请输入登录用户名" 
+              value="{{formData.username}}"
+              bindinput="onInputChange"
+              data-field="username"
+              maxlength="20"
+              required
+            />
+            <text class="form-hint">用户名不可重复，建议使用真实姓名或工号</text>
+          </view>
+
+          <!-- 密码 -->
+          <view class="form-group">
+            <text class="form-label required">密码</text>
+            <view class="password-input">
+              <input 
+                type="{{showPassword ? 'text' : 'password'}}" 
+                class="form-input" 
+                name="password" 
+                placeholder="请输入至少6位密码" 
+                value="{{formData.password}}"
+                bindinput="onInputChange"
+                data-field="password"
+                minlength="6"
+                required
+              />
+              <image 
+                src="/images/icon/{{showPassword ? 'eye-open' : 'eye-close'}}.png" 
+                class="password-toggle" 
+                mode="aspectFit"
+                bindtap="togglePasswordVisible"
+              ></image>
+            </view>
+            <text class="form-hint">建议包含字母和数字，提高安全性</text>
+          </view>
+
+          <!-- 手机号 -->
+          <view class="form-group">
+            <text class="form-label required">手机号</text>
+            <input 
+              type="number" 
+              class="form-input" 
+              name="phone" 
+              placeholder="请输入11位手机号" 
+              value="{{formData.phone}}"
+              bindinput="onInputChange"
+              data-field="phone"
+              maxlength="11"
+              required
+            />
+            <text class="form-hint">用于登录验证和消息通知</text>
+          </view>
+
+          <!-- 邮箱（可选） -->
+          <view class="form-group">
+            <text class="form-label">邮箱（可选）</text>
+            <input 
+              type="text" 
+              class="form-input" 
+              name="email" 
+              placeholder="请输入邮箱地址" 
+              value="{{formData.email}}"
+              bindinput="onInputChange"
+              data-field="email"
+            />
+          </view>
+        </view>
+
+        <!-- 角色与关联信息卡片 -->
+        <view class="form-card">
+          <view class="card-title">角色与关联信息</view>
+          
+          <!-- 系统角色（必选，根据权限动态生成选项） -->
+          <view class="form-group">
+            <text class="form-label required">系统角色</text>
+            <picker 
+              class="form-picker" 
+              name="role" 
+              value="{{formData.role}}"
+              range="{{roleOptions}}" 
+              range-key="name"
+              bindchange="onRoleChange"
+              required
+            >
+              <view class="picker-display">
+                {{formData.role ? getRoleName(formData.role) : '请选择角色'}}
+                <image src="/images/icon/arrow-down.png" class="picker-arrow" mode="aspectFit"></image>
+              </view>
+            </picker>
+          </view>
+
+          <!-- 所属公司（默认当前用户公司，不可修改） -->
+          <view class="form-group">
+            <text class="form-label required">所属公司</text>
+            <view class="form-input readonly">
+              {{companyInfo.name || '加载中...'}}
+            </view>
+            <input type="hidden" name="company_id" value="{{companyInfo.id}}" />
+          </view>
+
+          <!-- 关联项目（必选） -->
+          <view class="form-group">
+            <text class="form-label required">关联项目</text>
+            <picker 
+              class="form-picker" 
+              name="project_id" 
+              value="{{formData.project_id}}"
+              range="{{projectOptions}}" 
+              range-key="name"
+              bindchange="onProjectChange"
+              required
+            >
+              <view class="picker-display">
+                {{formData.project_id ? getProjectName(formData.project_id) : '请选择项目'}}
+                <image src="/images/icon/arrow-down.png" class="picker-arrow" mode="aspectFit"></image>
+              </view>
+            </picker>
+          </view>
+
+          <!-- 项目角色 -->
+          <view class="form-group">
+            <text class="form-label required">项目角色</text>
+            <input 
+              type="text" 
+              class="form-input" 
+              name="project_role" 
+              placeholder="请输入在项目中的角色（如：施工员、安全员）" 
+              value="{{formData.project_role}}"
+              bindinput="onInputChange"
+              data-field="project_role"
+              required
+            />
+          </view>
+        </view>
+
+        <!-- 操作按钮 -->
+        <view class="form-actions">
+          <button class="reset-btn" form-type="reset">重置</button>
+          <button class="submit-btn" form-type="submit" loading="{{submitting}}">确认创建</button>
+        </view>
+      </form>
+    </view>
+  </scroll-view>
+
+  <!-- 提交结果弹窗 -->
+  <view wx:if="{{showResultModal}}" class="modal-overlay" bindtap="hideResultModal">
+    <view class="modal-container" bindtap="stopPropagation">
+      <view class="modal-header">
+        <text class="modal-title">{{resultData.code === 200 ? '创建成功' : '创建失败'}}</text>
+        <image src="/images/icon/close.png" class="modal-close" mode="aspectFit" bindtap="hideResultModal"></image>
+      </view>
+      
+      <view class="modal-body">
+        <view class="result-icon {{resultData.code === 200 ? 'success' : 'fail'}}">
+          <image src="/images/icon/{{resultData.code === 200 ? 'success' : 'fail'}}.png" mode="aspectFit"></image>
+        </view>
+        
+        <text class="result-message">{{resultData.msg}}</text>
+        
+        <view class="result-details" wx:if="resultData.code === 200">
+          <view class="detail-item">
+            <text class="detail-label">用户名：</text>
+            <text class="detail-value">{{resultData.data.username}}</text>
+          </view>
+          <view class="detail-item">
+            <text class="detail-label">角色：</text>
+            <text class="detail-value">{{getRoleName(resultData.data.role)}}</text>
+          </view>
+          <view class="detail-item">
+            <text class="detail-label">关联项目：</text>
+            <text class="detail-value">{{getProjectName(resultData.data.project_id)}}</text>
+          </view>
+        </view>
+        
+        <view class="modal-actions">
+          <button class="modal-btn" bindtap="hideResultModal" wx:if="resultData.code !== 200">确定</button>
+          <view class="btn-group" wx:if="resultData.code === 200">
+            <button class="modal-btn secondary" bindtap="hideResultModal">返回列表</button>
+            <button class="modal-btn primary" bindtap="createAnother">继续创建</button>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

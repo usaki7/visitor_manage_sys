@@ -1,0 +1,576 @@
+/* 基础样式保持不变 */
+.page-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: #f5f7fa;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+/* 导航栏和标签切换样式保持不变 */
+.nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 48px;
+  padding: 0 16px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #eee;
+}
+
+.nav-left, .nav-right {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.back-icon {
+  width: 24px;
+  height: 24px;
+  tint-color: #333;
+}
+
+.nav-title {
+  font-size: 17px;
+  font-weight: 600;
+  color: #333;
+  flex: 1;
+  text-align: center;
+}
+
+.tab-bar {
+  display: flex;
+  background-color: #fff;
+  border-bottom: 1px solid #eee;
+}
+
+.tab-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 0;
+  position: relative;
+}
+
+.tab-item.active .tab-text {
+  color: #165DFF;
+  font-weight: 500;
+}
+
+.tab-text {
+  font-size: 16px;
+  color: #666;
+}
+
+.tab-indicator {
+  position: absolute;
+  bottom: 0;
+  width: 30px;
+  height: 3px;
+  background-color: #165DFF;
+  border-radius: 3px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.tab-indicator.show {
+  opacity: 1;
+}
+
+.tab-content {
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* 今日签到页面样式 - 重点修改部分 */
+.checkin-container {
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 状态卡片 */
+.status-card {
+  width: 100%;
+  background-color: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 30px;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.status-card.success {
+  border-left: 5px solid #52C41A;
+}
+
+.status-card.late {
+  border-left: 5px solid #FAAD14;
+}
+
+.status-icon {
+  width: 64px;
+  height: 64px;
+  margin-right: 16px;
+}
+
+.status-icon image {
+  width: 100%;
+  height: 100%;
+}
+
+.main-status {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: #333;
+}
+
+.status-card.success .main-status {
+  color: #52C41A;
+}
+
+.status-card.late .main-status {
+  color: #FAAD14;
+}
+
+.sub-status {
+  font-size: 14px;
+  color: #666;
+}
+
+/* 巨大的签到按钮 - 新增样式 */
+.big-checkin-btn-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 20px 0 40px;
+  width: 100%;
+}
+
+.big-checkin-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #165DFF 0%, #0E42D2 100%);
+  box-shadow: 0 10px 30px rgba(22, 93, 255, 0.3);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.big-checkin-btn:active {
+  transform: scale(0.95);
+  box-shadow: 0 6px 20px rgba(22, 93, 255, 0.2);
+}
+
+.big-checkin-icon {
+  width: 100px;
+  height: 100px;
+  margin-bottom: 15px;
+  tint-color: #fff;
+}
+
+.big-checkin-text {
+  font-size: 20px;
+  font-weight: 600;
+  color: #fff;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* 项目选择区域 - 修改样式 */
+.project-selector {
+  width: 100%;
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 10px 0 30px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.selector-title {
+  font-size: 16px;
+  color: #333;
+  margin-bottom: 16px;
+  font-weight: 500;
+}
+
+/* 确认和取消按钮 */
+.confirm-checkin-btn {
+  width: 100%;
+  height: 50px;
+  background-color: #165DFF;
+  color: #fff;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  margin: 20px 0 10px;
+}
+
+.confirm-checkin-btn:disabled {
+  background-color: #ccc;
+}
+
+.cancel-btn {
+  width: 100%;
+  height: 50px;
+  background-color: #f5f7fa;
+  color: #666;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* 签到信息提示 */
+.checkin-info {
+  width: 100%;
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  margin-top: auto;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.info-item:last-child {
+  margin-bottom: 0;
+}
+
+.info-icon {
+  width: 20px;
+  height: 20px;
+  margin-right: 12px;
+  tint-color: #165DFF;
+}
+
+.late-warning .info-icon {
+  tint-color: #FAAD14;
+}
+
+.info-text {
+  font-size: 14px;
+  color: #333;
+}
+
+.late-warning .info-text {
+  color: #FAAD14;
+}
+
+/* 签到记录页面样式保持不变 */
+.records-container {
+  padding: 16px;
+}
+
+.filter-bar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.filter-picker {
+  flex: 1;
+}
+
+.picker-display {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #333;
+  background-color: #fff;
+}
+
+.picker-arrow {
+  width: 16px;
+  height: 16px;
+  tint-color: #888;
+}
+
+.records-list {
+  background-color: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.record-item {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  border-bottom: 1px solid #f5f7fa;
+}
+
+.record-item:last-child {
+  border-bottom: none;
+}
+
+.record-date {
+  width: 80px;
+  text-align: center;
+  margin-right: 16px;
+}
+
+.month-day {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+  line-height: 1.2;
+}
+
+.weekday {
+  font-size: 12px;
+  color: #888;
+}
+
+.record-details {
+  flex: 1;
+}
+
+.project-name {
+  font-size: 16px;
+  color: #333;
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+
+.checkin-time {
+  font-size: 14px;
+  color: #666;
+}
+
+.record-status {
+  min-width: 80px;
+  text-align: right;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.record-status.late {
+  color: #FAAD14;
+}
+
+.record-status:not(.late) {
+  color: #52C41A;
+}
+
+.late-minutes {
+  font-size: 12px;
+  margin-left: 4px;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 0;
+}
+
+.empty-icon {
+  width: 100px;
+  height: 100px;
+  margin-bottom: 20px;
+  tint-color: #ccc;
+}
+
+.empty-text {
+  font-size: 16px;
+  color: #888;
+}
+
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 0;
+}
+
+.spinner {
+  width: 30px;
+  height: 30px;
+  border: 3px solid #f0f0f0;
+  border-top-color: #165DFF;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 12px;
+}
+
+.loading-text {
+  font-size: 14px;
+  color: #888;
+}
+
+/* 签到成功弹窗样式保持不变 */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modal-container {
+  width: 90%;
+  max-width: 320px;
+  background-color: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  padding: 24px;
+}
+
+.success-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 20px;
+}
+
+.success-icon image {
+  width: 100%;
+  height: 100%;
+}
+
+.success-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #333;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.success-message {
+  font-size: 14px;
+  color: #666;
+  text-align: center;
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+
+.success-details {
+  background-color: #f5f7fa;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 24px;
+}
+
+.detail-item {
+  display: flex;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.detail-label {
+  color: #888;
+  min-width: 60px;
+}
+
+.detail-value {
+  color: #333;
+  flex: 1;
+}
+
+.confirm-btn {
+  width: 100%;
+  height: 44px;
+  background-color: #165DFF;
+  color: #fff;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 无效签到样式 */
+.status-card.invalid {
+  border-color: #ff4d4f;
+  background-color: #fff8f8;
+}
+
+.record-status.invalid {
+  color: #ff4d4f;
+  background-color: #fff1f0;
+}
+
+/* 地址信息样式 */
+.address-info {
+  font-size: 13px;
+  color: #666;
+  margin-top: 5px;
+}
+
+.checkin-address {
+  font-size: 12px;
+  color: #666;
+  margin-top: 3px;
+}
+
+/* 项目地址和提示 */
+.project-location {
+  font-size: 13px;
+  color: #666;
+  padding: 8px 15px;
+  background-color: #f5f5f5;
+  border-radius: 4px;
+  margin: 10px 0;
+}
+
+.location-hint {
+  color: #faad14;
+  font-size: 12px;
+  text-align: center;
+  margin-top: 8px;
+}
+
+.range-hint .info-text {
+  color: #666;
+}
+
+/* 轻提示样式 */
+.toast-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  z-index: 1000;
+  max-width: 80%;
+  text-align: center;
+}

@@ -1,0 +1,170 @@
+<!-- edit_info.wxml -->
+<view class="edit-container">
+  <!-- 顶部导航 -->
+  <view class="edit-header">
+    <view class="back-btn" bindtap="navigateBack">
+      <icon type="left" size="20"></icon>
+    </view>
+    <view class="header-title">编辑个人信息</view>
+    <view class="save-btn" bindtap="saveAllChanges">
+      <text>保存</text>
+    </view>
+  </view>
+
+  <!-- 内容区域 -->
+  <view class="avatar-section">
+  <!-- 头像区域 -->
+<view class="avatar-section" bindtap="openAvatarSelector">
+  <view class="avatar-container">
+    <image 
+      class="avatar-image" 
+      src="{{tempUserInfo.avatar || '/images/default-avatar.png'}}"  
+      mode="aspectFill"
+    ></image>
+    <view class="change-avatar">
+      <icon type="camera" size="24"></icon>
+    </view>
+  </view>
+  <text class="avatar-tip">点击选择头像</text>  <!-- 提示文字调整 -->
+</view>
+
+<!-- 头像选择弹窗（默认隐藏） -->
+<view class="avatar-modal-mask" wx:if="{{showAvatarModal}}" bindtap="closeAvatarModal">
+  <view class="avatar-modal-container" catchtap="stopPropagation">
+    <!-- 弹窗标题 -->
+    <view class="modal-title">
+      <text>选择头像</text>
+      <view class="modal-close" bindtap="closeAvatarModal">
+        <icon type="clear" size="28"></icon>
+      </view>
+    </view>
+
+    <!-- 头像网格 -->
+    <view class="avatar-grid">
+      <view 
+        class="avatar-grid-item" 
+        wx:for="{{defaultAvatars}}" 
+        wx:key="index"
+        bindtap="selectAvatar"
+        data-path="{{item}}"
+      >
+        <image 
+          src="{{item}}" 
+          mode="aspectFill"
+          class="avatar-img"
+        ></image>
+        <!-- 选中状态指示器 -->
+        <view class="avatar-check" wx:if="{{tempUserInfo.avatar === item}}">
+          <icon type="success" size="24" color="#07c160"></icon>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+
+    <!-- 表单容器 -->
+    <view class="form-container">
+      <!-- 基本信息表单 -->
+      <view class="form-section">
+        <!-- 用户名 -->
+        <view class="form-row">
+          <view class="form-label">用户名</view>
+          <view class="form-input-wrapper">
+            <input 
+              type="text" 
+              value="{{userInfo.username}}" 
+              bindinput="onInputChange" 
+              data-field="username"
+              placeholder="请输入用户名"
+              maxlength="20"
+            />
+          </view>
+        </view>
+
+        <!-- 手机号 -->
+        <view class="form-row">
+          <view class="form-label">手机号</view>
+          <view class="form-input-wrapper">
+            <input 
+              type="number" 
+              value="{{userInfo.phone}}" 
+              bindinput="onInputChange" 
+              data-field="phone"
+              placeholder="请输入手机号"
+              maxlength="11"
+            />
+          </view>
+        </view>
+
+        <!-- 邮箱 -->
+        <view class="form-row">
+          <view class="form-label">邮箱</view>
+          <view class="form-input-wrapper">
+            <input 
+              type="text" 
+              value="{{userInfo.email}}" 
+              bindinput="onInputChange" 
+              data-field="email"
+              placeholder="请输入邮箱"
+            />
+          </view>
+        </view>
+      </view>
+
+      <!-- 密码修改区域 -->
+      <view class="form-section password-section">
+        <view class="section-title">密码管理</view>
+        
+        <!-- 原密码 -->
+        <view class="form-row">
+          <view class="form-label">原密码</view>
+          <view class="form-input-wrapper">
+            <input 
+              type="password" 
+              value="{{oldPassword}}" 
+              bindinput="onPasswordChange" 
+              data-type="old"
+              placeholder="请输入原密码"
+              maxlength="20"
+            />
+          </view>
+        </view>
+
+        <!-- 新密码 -->
+        <view class="form-row">
+          <view class="form-label">新密码</view>
+          <view class="form-input-wrapper">
+            <input 
+              type="password" 
+              value="{{newPassword}}" 
+              bindinput="onPasswordChange" 
+              data-type="new"
+              placeholder="6-20位字符"
+              maxlength="20"
+            />
+          </view>
+        </view>
+
+        <!-- 确认新密码 -->
+        <view class="form-row">
+          <view class="form-label">确认密码</view>
+          <view class="form-input-wrapper">
+            <input 
+              type="password" 
+              value="{{confirmPassword}}" 
+              bindinput="onPasswordChange" 
+              data-type="confirm"
+              placeholder="再次输入新密码"
+              maxlength="20"
+            />
+          </view>
+        </view>
+      </view>
+
+      <!-- 密码提示 -->
+      <view class="password-tip" wx:if="{{passwordTip}}">
+        <text>{{passwordTip}}</text>
+      </view>
+    </view>
+  </view>
+</view>
